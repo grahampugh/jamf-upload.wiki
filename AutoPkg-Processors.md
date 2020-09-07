@@ -19,7 +19,21 @@ All the processors require these keys to be populated in your AutoPkg preference
 
 - `JSS_URL`
 - `API_USERNAME`
-- `API_PASSWORD`.
+- `API_PASSWORD`
+
+If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups.
+
+The user will need Create, Read, and Update privileges on the following:
+
+* Categories
+* Computer Extension Attributes
+* Smart Computer Groups
+* Static Computer Groups
+* File Share Distribution Points (only needs "Read")
+* Cloud Distribution Points (only needs "Read")
+* Packages
+* Policies
+* Scripts
 
 If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
 
