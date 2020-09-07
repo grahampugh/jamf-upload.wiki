@@ -71,7 +71,7 @@ These processors can be used instead of JSSImporter to perform an analogous work
 - Dependent icon, script and template files do not need to be copied to a `RecipeOverride` folder - they will be found if they are anywhere in the `RECIPE_SEARCH_DIRS`.
 - You can create as many policies in one recipe as you like.
 - You can add as many packages to a policy as you like.
-- There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes and policies.
+- There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes, policies and self-service policy icons.
 - AutoPkg `.download` recipes that provide a `pkg` directly can be used as a parent recipe to `.jamf` recipes - no need for a `.pkg` recipe. 
 
 This additional flexibility means a slight increase in complexity of recipes and templates. Over time, I intend to provide extensive documentation, examples and automation scripts to make adoption of the Jamf-Upload Processors as easy as possible.
