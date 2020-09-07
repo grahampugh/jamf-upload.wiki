@@ -37,3 +37,61 @@ These processors can be used instead of JSSImporter to perform an analogous work
 - There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes and policies.
 
 This additional flexibility means a slight increase in complexity of recipes and templates. Over time, I intend to provide extensive documentation, examples and automation scripts to make adoption of the Jamf-Upload Processors as easy as possible.
+
+### Making a `.jamf` recipe
+
+There are myriad variations of how you may want your policies in Jamf to look, and what is scoped. As a basis, here I explain how to set up a recipe that replicates the JSSImporter "standard" `.jss` recipe format. This provides the following:
+
+- A category is created with the `CATEGORY` input variable, if not already on the Jamf Pro server.
+- The package is uploaded, with its category determined by the `CATEGORY` input variable.
+- A Smart Computer Group is created or updated, called `%NAME%-update-smart`, where `NAME` is determined in the input variables of the recipe. Normally, `NAME` corresponds to the Application Name, e.g. `Google Chrome`, `Visual Studio Code`, etc. The default criteria of this group is that a computer is in the `Testing` Computer Group, and the application is installed, but not the current version.
+- A policy is created or updated, called `Install Latest %NAME%`. The policy is given `Testing` category and scoped to the `%NAME%-update-smart` smart group. The install and reinstall buttons are given the label `Install %version%` where `version` was determined in the parent recipes. A Self Service Description is provided. The Self Service Name and Category match the policy name and category respectively.
+- The application icon is uploaded to the policy if it has not previously been uploaded, or the name does not match the existing icon.
+
+These recipes can substitute for existing `.jss` recipes with no change in workflow, i.e. you do not need to change your policy names. 
+
+However, the `PolicyTemplate.xml` used in `.jss` recipes cannot be used with `.jamf` recipes. This repo provides the replacement which is called `PolicyTemplate-install-latest.xml`. This policy template is designed to be more flexible than those used in JSSImporter - you can completely override the policy name, self service name and install/reinstall button labels. Note that there is no `PROD_NAME` variable in `.jamf` recipes (I never knew what this variable was used for). Instead we have `NAME` (a value that is normally the name of the application), `POLICY_NAME` (which in standard recipes is `Install Latest %NAME%`, but can be overridden) and `SELF_SERVICE_NAME` (which in standard recipes is the same as `POLICY_NAME`, but can be independently overridden).
+
+Similarly, the `SmartGroupTemplate.xml` is slightly changed in comparison to that provided for the standard `.jss` recipes. Here, we provide `SmartGroupTemplate-update-smart.xml`. Note that the `GROUP_NAME` value is provided in the Inputs, and by default is `%NAME%-update-smart`. I have kept the `JSS_INVENTORY_NAME` key that is used in JSSImporter, which by default equates to `%NAME%.app` but can be overridden.
+
+### Packages in `.jamf` recipes
+
+The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g. `AutoPkg run GoogleChrome.jamf --key replace_pkg=True`.
+
+When a package already exists on the server and is not overwritten, the computer group and policy are not touched when using standard `.jamf` recipes as provided in this repo. This default is achieved using the `StopProcessingIf` processor, with the predicate set by default to `pkg_uploaded == False`, and is equivalent to setting `STOP_IF_NO_JSS_UPLOAD` to `True` when using JSSImporter. To override this default and force the creation/overwriting of the smart group and policy in the recipe every time, set the `UPDATE_PREDICATE` value to `FALSEPREDICATE`.
+
+### Scripts and Extension Attributes in `.jamf` recipes
+
+Unlike JSSImporter, Scripts and Extension Attributes do not require XML templates. Simply provide the path to the script/extension attribute. There are additional keys for each type of script that are provided directly in the recipe rather than via a template. 
+
+For scripts, the following keys are assignable:
+
+- `script_path`
+- `script_category`
+- `script_priority`
+- `osrequirements`
+- `script_info`
+- `script_notes`
+- `script_parameter4`
+- `script_parameter5`
+- `script_parameter6`
+- `script_parameter7`
+- `script_parameter8`
+- `script_parameter9`
+- `script_parameter10`
+- `script_parameter11`
+
+Set `replace_script` to `True` to overwrite an existing script. This is set to `False` by default.
+
+For extension attributes, the following keys are assignable:
+
+- `ea_name`
+- `ea_script_path`
+
+Set `replace_ea` to `True` to overwrite an existing extension attribute. This is set to `False` by default.
+
+### Categories in `.jamf` recipes
+
+It is not standard to replace categories once assigned. However, I have made this possible with the `JamfCategoryUploader` processor in case you wish to change the priority of the category while retaining the name. You can assign the `category_priority` key in a `.jamf` recipe. 
+
+Set `replace_category` to `True` to replace an existing category when changing priority.
