@@ -8,7 +8,7 @@ The standalone scripts require a python 3 installation.
 
 ## Standalone scripts
 
-Please go to [Standalone_Scripts](https://github.com/grahampugh/jamf-upload/wiki/Standalone-Scripts)
+Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki/Standalone-Scripts)
 
 ## AutoPkg processors
 
