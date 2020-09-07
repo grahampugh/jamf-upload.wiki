@@ -99,7 +99,9 @@ The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same 
 
 > Note that `.download` recipes that download a package directly may not provide a version, and the name of the file may not conform to your standard naming convention. If a `.pkg` recipe exists, I recommend using this as the parent, and if not, and the `.download` recipe does not provide a version, I recommend that you write a `.pkg` recipe rather than add a `Versioner` processor to your `.jamf` recipe.
 
-If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g. `AutoPkg run GoogleChrome.jamf --key replace_pkg=True`.
+If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g.:
+
+    AutoPkg run GoogleChrome.jamf --key replace_pkg=True
 
 When a package already exists on the server and is not overwritten, the computer group and policy are not touched when using standard `.jamf` recipes as provided in this repo. This default is achieved using the `StopProcessingIf` processor, with the predicate set by default to `pkg_uploaded == False`, and is equivalent to setting `STOP_IF_NO_JSS_UPLOAD` to `True` when using JSSImporter. To override this default and force the creation/overwriting of the smart group and policy in the recipe every time, set the `UPDATE_PREDICATE` value to `FALSEPREDICATE`.
 
