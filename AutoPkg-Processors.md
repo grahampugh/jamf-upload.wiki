@@ -54,7 +54,7 @@ However, the `PolicyTemplate.xml` used in `.jss` recipes cannot be used with `.j
 
 Similarly, the `SmartGroupTemplate.xml` is slightly changed in comparison to that provided for the standard `.jss` recipes. Here, we provide `SmartGroupTemplate-update-smart.xml`. Note that the `GROUP_NAME` value is provided in the Inputs, and by default is `%NAME%-update-smart`. I have kept the `JSS_INVENTORY_NAME` key that is used in JSSImporter, which by default equates to `%NAME%.app` but can be overridden.
 
-### Packages in `.jamf` recipes
+### Packages in `.jamf` recipes
 
 The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g. `AutoPkg run GoogleChrome.jamf --key replace_pkg=True`.
 
