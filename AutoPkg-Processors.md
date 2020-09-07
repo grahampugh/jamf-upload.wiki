@@ -13,13 +13,29 @@ In a recipe, you call the processor as follows (in this example we are calling `
         <string>com.github.grahampugh.jamf-upload.processors/JamfPackageUploader</string>
     </dict>
 
+### Jamf Credentials
+
+All the processors require these keys to be populated in your AutoPkg preferences, Input variables, or by command line keys: 
+
+- `JSS_URL`
+- `API_USERNAME`
+- `API_PASSWORD`.
+
+If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
+
+If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
+
+- `SMB_URL`
+- `SMB_USERNAME`
+- `SMB_PASSWORD`
+
+**NOTE: There is no support for copying packages to local repos or multiple distribution points at this time. Raise an Issue if this is important to you.**
+
 ## Uploading a package only
 
 For people who just want to upload a package, `JamfPackageUploader.py` can be run as a post-processor, e.g.:
 
     autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.postprocessors/JamfPackageUploader
-
-When running this processor, the `JSS_URL`, `API_USER` and `API_PASSWORD` preferences must be supplied in your AutoPkg preferences.
 
 The processor could also be added to an override, or a new recipe could be made wth the `.pkg` recipe as its parent. As long as there is a `pkg_path` output from the `.pkg` recipe, no parameters would need to be supplied. If not, you could supply a value for the `pkg_path` key as an argument to the processor. This would allow you to use the `.download` recipe as a parent if the download is a valid `pkg`.
 
@@ -37,8 +53,6 @@ These processors can be used instead of JSSImporter to perform an analogous work
 - There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes and policies.
 
 This additional flexibility means a slight increase in complexity of recipes and templates. Over time, I intend to provide extensive documentation, examples and automation scripts to make adoption of the Jamf-Upload Processors as easy as possible.
-
-All the processors require the `JSS_URL`, `API_USER` and `API_PASSWORD` preferences to be supplied in your AutoPkg preferences, Input variables, or by command line keys.
 
 ### Making a `.jamf` recipe
 
