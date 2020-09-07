@@ -51,9 +51,15 @@ For people who just want to upload a package, `JamfPackageUploader.py` can be ru
 
     autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.postprocessors/JamfPackageUploader
 
-The processor could also be added to an override, or a new recipe could be made wth the `.pkg` recipe as its parent. As long as there is a `pkg_path` output from the `.pkg` recipe, no parameters would need to be supplied. If not, you could supply a value for the `pkg_path` key as an argument to the processor. This would allow you to use the `.download` recipe as a parent if the download is a valid `pkg`.
+The processor could also be added to an override, or a new `.jamf-upload` recipe could be made, with the `.pkg` recipe as its parent. 
 
-Please do not use the `.jss` suffix for such a recipe if you publish it, as that would confuse the recipe with JSSImporter recipes. I suggest `.jamf-upload.recipe`.
+> Please do not use the `.jss` suffix for a package-upload-only recipe if you publish it, as that would confuse the recipe with recipes that use JSSImporter. I suggest `.jamf-upload.recipe`.
+
+The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If no `pkg_path` is supplied, `JamfPackageUploader` will check if the file at `pathname` ends with `.pkg` and will use this package. This has the potential, in certain circumstances, to run the `.download` recipe directly:
+
+    autopkg run AdoptOpenJDK11_Signed.download --post com.github.grahampugh.jamf-upload.processors/JamfPackageUploader --key pkg_path="%pathname%"
+
+> Note that you don't have control over the package name if you upload a package directly from a `.download` recipe. You can override the `pkg_name` key in the command line, but there is no way to populate the `version` key into the `pkg_name` key by this method. If no version is provided in a `.download` recipe I recommend that you use or create a `.pkg` recipe to achieve this.
 
 ## Alternative to JSSImporter
 
@@ -65,6 +71,7 @@ These processors can be used instead of JSSImporter to perform an analogous work
 - You can create as many policies in one recipe as you like.
 - You can add as many packages to a policy as you like.
 - There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes and policies.
+- AutoPkg `.download` recipes that provide a `pkg` directly can be used as a parent recipe to `.jamf` recipes - no need for a `.pkg` recipe. 
 
 This additional flexibility means a slight increase in complexity of recipes and templates. Over time, I intend to provide extensive documentation, examples and automation scripts to make adoption of the Jamf-Upload Processors as easy as possible.
 
@@ -84,9 +91,15 @@ However, the `PolicyTemplate.xml` used in `.jss` recipes cannot be used with `.j
 
 Similarly, the `SmartGroupTemplate.xml` is slightly changed in comparison to that provided for the standard `.jss` recipes. Here, we provide `SmartGroupTemplate-update-smart.xml`. Note that the `GROUP_NAME` value is provided in the Inputs, and by default is `%NAME%-update-smart`. I have kept the `JSS_INVENTORY_NAME` key that is used in JSSImporter, which by default equates to `%NAME%.app` but can be overridden.
 
+> Please do not use the `.jss` suffix for recipes that use these new processors if you publish it, as that would confuse the recipe with recipes that use JSSImporter. I suggest `.jamf.recipe`.
+
 ### Packages in `.jamf` recipes
 
-The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g. `AutoPkg run GoogleChrome.jamf --key replace_pkg=True`.
+The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If no `pkg_path` is supplied, `JamfPackageUploader` will check if the file at `pathname` ends with `.pkg` and will use this package. 
+
+> Note that `.download` recipes that download a package directly may not provide a version, and the name of the file may not conform to your standard naming convention. If a `.pkg` recipe exists, I recommend using this as the parent, and if not, and the `.download` recipe does not provide a version, I recommend that you write a `.pkg` recipe rather than add a `Versioner` processor to your `.jamf` recipe.
+
+If you wish to enforce the overwrite of an existing package, set `replace_pkg` to `True`. I do not recommend this being set by default as it would hugely extend your AutoPkg run time, potentially unnecessarily, and also because package upload to Jamf Pro is not 100% reliable. I would therefore recommend only to override this value from the command line when you need to replace a package of the same name because something has changed, e.g. `AutoPkg run GoogleChrome.jamf --key replace_pkg=True`.
 
 When a package already exists on the server and is not overwritten, the computer group and policy are not touched when using standard `.jamf` recipes as provided in this repo. This default is achieved using the `StopProcessingIf` processor, with the predicate set by default to `pkg_uploaded == False`, and is equivalent to setting `STOP_IF_NO_JSS_UPLOAD` to `True` when using JSSImporter. To override this default and force the creation/overwriting of the smart group and policy in the recipe every time, set the `UPDATE_PREDICATE` value to `FALSEPREDICATE`.
 
