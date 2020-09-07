@@ -49,7 +49,7 @@ If you are using an SMB Fileshare Distribution Point, you should additionally pr
 
 For people who just want to upload a package, `JamfPackageUploader.py` can be run as a post-processor, e.g.:
 
-    autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.postprocessors/JamfPackageUploader
+    autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
 
 The processor could also be added to an override, or a new `.jamf-upload` recipe could be made, with the `.pkg` recipe as its parent. 
 
