@@ -38,6 +38,8 @@ These processors can be used instead of JSSImporter to perform an analogous work
 
 This additional flexibility means a slight increase in complexity of recipes and templates. Over time, I intend to provide extensive documentation, examples and automation scripts to make adoption of the Jamf-Upload Processors as easy as possible.
 
+All the processors require the `JSS_URL`, `API_USER` and `API_PASSWORD` preferences to be supplied in your AutoPkg preferences, Input variables, or by command line keys.
+
 ### Making a `.jamf` recipe
 
 There are myriad variations of how you may want your policies in Jamf to look, and what is scoped. As a basis, here I explain how to set up a recipe that replicates the JSSImporter "standard" `.jss` recipe format. This provides the following:
