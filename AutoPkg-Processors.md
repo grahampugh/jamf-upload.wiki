@@ -68,6 +68,7 @@ These processors can be used instead of JSSImporter to perform an analogous work
 - You can create/update categories, scripts, extension attributes and computer groups from an AutoPkg recipe independent of policies.
 - You can supply script parameter values to policies as well as parameter titles to scripts all in the same recipe.
 - There is no need to supply a template XML file to upload scripts or extension attributes.
+- Dependent icon, script and template files do not need to be copied to a `RecipeOverride` folder - they will be found if they are anywhere in the `RECIPE_SEARCH_DIRS`.
 - You can create as many policies in one recipe as you like.
 - You can add as many packages to a policy as you like.
 - There is full flexibility as to whether you wish to replace (update) existing categories, packages, computer groups, scripts, extension attributes and policies.
