@@ -9,7 +9,7 @@ The scripts require a python 3 installation to run. They also require the `reque
 - [jamf_computergroup_upload.py](#jamf_computergroup_upload)
 - [jamf_policy_upload.py](#jamf_policy_upload)
 
-See the [Example workflow for uploading a policy](#Example_workflow_for_uploading_a_policy).
+See the [Example workflow for uploading a policy](#Example-workflow-for-uploading-a-policy).
 
 ## jamf_pkg_upload
 
