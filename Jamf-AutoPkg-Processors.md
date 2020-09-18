@@ -141,3 +141,17 @@ Set `replace_ea` to `True` to overwrite an existing extension attribute. This is
 It is not standard to replace categories once assigned. However, I have made this possible with the `JamfCategoryUploader` processor in case you wish to change the priority of the category while retaining the name. You can assign the `category_priority` key in a `.jamf` recipe. 
 
 Set `replace_category` to `True` to replace an existing category when changing priority.
+
+## Example recipes
+
+I have published some example/reference `.jamf` recipes at [https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Recipes](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Recipes). To try out these recipes, don't forget to add this repo to your AutoPkg repo-list:
+
+    autopkg repo-add grahampugh/jamf-upload
+
+Then you can try out a recipe, for example the Firefox recipe:
+
+    autopkg make-override Firefox.jamf
+    autopkg run -v Firefox.jamf
+
+I encourage you to try verbose runs (`-vv`) and very verbose runs (`-vvv`) to see the extent of output that is made available for debugging.
+Please raise issues with the processors in this repo.
