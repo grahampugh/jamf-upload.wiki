@@ -8,6 +8,7 @@ The scripts require a python 3 installation to run. They also require the `reque
 - [jamf_ea_upload.py](#jamf_ea_upload)
 - [jamf_computergroup_upload.py](#jamf_computergroup_upload)
 - [jamf_policy_upload.py](#jamf_policy_upload)
+- [jamf_computerprofile_upload.py](#jamf_computerprofile_upload)
 
 See the [Example workflow for uploading a policy](#Example-workflow-for-uploading-a-policy).
 
@@ -325,3 +326,64 @@ These examples templates are in the `_tests` folder of this repo.
   --key SELF_SERVICE_DESCRIPTION="Installs Mattermost" \
   --key version=4.4.2
   ```
+
+## jamf_computerprofile_upload
+
+```
+** Jamf Configuration Profile upload script 
+** Uploads Configuration Profile to Jamf Pro. 
+** WARNING: This is an experimental script! Using it may have unexpected results! 
+
+usage: jamf_computerprofile_upload.py [-h] [--name NAME] [--payload PAYLOAD]
+                                      [--identifier IDENTIFIER]
+                                      [--template TEMPLATE]
+                                      [--category CATEGORY]
+                                      [--organization ORGANIZATION]
+                                      [--description DESCRIPTION]
+                                      [--computergroup_name COMPUTERGROUP_NAME]
+                                      [--replace] [--url URL] [--user USER]
+                                      [--password PASSWORD] [--prefs PREFS]
+                                      [-v]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --name NAME           Configuration Profile to create or update
+  --payload PAYLOAD     Path to Configuration Profile plist payload
+  --identifier IDENTIFIER
+                        Path to Configuration Profile plist payload
+  --template TEMPLATE   Path to Configuration Profile XML template
+  --category CATEGORY   a category to assign to the profile
+  --organization ORGANIZATION
+                        Organization to assign to the profile
+  --description DESCRIPTION
+                        a description to assign to the profile
+  --computergroup_name COMPUTERGROUP_NAME
+                        a computer group which will be scoped to the profile
+  --replace             overwrite an existing Configuration Profile
+  --url URL             the Jamf Pro Server URL
+  --user USER           a user with the rights to create and update an
+                        Configuration Profile
+  --password PASSWORD   password of the user
+  --prefs PREFS         full path to an AutoPkg prefs file containing JSS URL,
+                        API_USERNAME and API_PASSWORD, for example an AutoPkg
+                        preferences file which has been configured for use
+                        with JSSImporter
+                        (~/Library/Preferences/com.github.autopkg.plist) or a
+                        separate plist anywhere (e.g.
+                        ~/.com.company.jcds_upload.plist)
+  -v, --verbose         print verbose output headers
+```
+
+### Example profile upload using templates available in this repo:
+
+```bash
+./jamf_computerprofile_upload.py --prefs /path/to/com.github.autopkg.plist \
+    --category Untested \
+    --name "VLC Settings" \
+    --payload _tests/org.videolan.vlc.plist \
+    --template _tests/ProfileTemplate-test-users.xml \
+    --organization "Jamf-Upload" \
+    --description "Configuration for VLC" \
+    --computergroup_name Testing \
+    --identifier org.videolan.vlc
+```
