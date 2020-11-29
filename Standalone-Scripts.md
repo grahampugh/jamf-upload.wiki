@@ -16,47 +16,66 @@ See the [Example workflow for uploading a policy](#Example-workflow-for-uploadin
 
 Upload one or more packages to a Jamf Cloud Distribution Point or an SMB FileShare Distribution Point
 
-    usage: jamf_pkg_upload.py [-h] [--replace] [--curl] [--direct] [--url URL]
-                              [--user USER] [--password PASSWORD] [--share SHARE]
-                              [--shareuser SHAREUSER] [--sharepass SHAREPASS]
-                              [--category CATEGORY] [--timeout TIMEOUT]
-                              [--chunksize CHUNKSIZE] [--prefs PREFS] [-v]
-                              pkg [pkg ...]
+```
+usage: jamf_pkg_upload.py [-h] [--replace] [--nscurl] [--requests] [--direct]
+                          [--url URL] [--user USER] [--password PASSWORD]
+                          [--smb_url SMB_URL] [--smb_user SMB_USER]
+                          [--smb_pass SMB_PASS] [--timeout TIMEOUT]
+                          [--chunksize CHUNKSIZE] [--prefs PREFS] [-v]
+                          [--category CATEGORY] [--info INFO] [--notes NOTES]
+                          [--reboot_required]
+                          [--priority {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}]
+                          [--os_requirement OS_REQUIREMENT]
+                          [--required_processor {x86,None}]
+                          [--send_notification]
+                          pkg [pkg ...]
 
-    positional arguments:
-    pkg                     Full path to the package(s) to upload
+positional arguments:
+  pkg                   Full path to the package(s) to upload
 
-    optional arguments:
-    -h, --help              show this help message and exit
-    --replace               overwrite an existing uploaded package
-    --curl                  use curl instead of requests
-    --direct                use direct upload to JCDS (experimental, will not work
-                            if JCDS is not primary distribution point)
-    --url URL               the Jamf Pro Server URL
-    --user USER             a user with the rights to upload a package
-    --password PASSWORD     password of the user with the rights to upload a
-                            package
-    --share SHARE           Path to an SMB FileShare Distribution Point, in the
-                            form smb://server/mountpoint
-    --shareuser SHAREUSER
-                            a user with the rights to upload a package to the SMB
-                            FileShare Distribution Point
-    --sharepass SHAREPASS
-                            password of the user with the rights to upload a
-                            package to the SMB FileShare Distribution Point
-    --category CATEGORY     a category to assign to the package (experimental)
-    --timeout TIMEOUT       set timeout in seconds for HTTP request for
-                            problematic packages
-    --chunksize CHUNKSIZE
-                            set chunk size in megabytes
-    --prefs PREFS           full path to an AutoPkg prefs file containing JSS URL,
-                            API_USERNAME and API_PASSWORD, for example an AutoPkg
-                            preferences file which has been configured for use
-                            with JSSImporter
-                            (~/Library/Preferences/com.github.autopkg.plist) or a
-                            separate plist anywhere (e.g.
-                            ~/.com.company.jcds_upload.plist)
-    -v, --verbose           print verbose output headers
+optional arguments:
+  -h, --help            show this help message and exit
+  --replace             overwrite an existing uploaded package
+  --nscurl              use curl instead of curl
+  --requests            use requests instead of curl
+  --direct              use direct upload to JCDS (experimental, will not work
+                        if JCDS is not primary distribution point)
+  --url URL             the Jamf Pro Server URL
+  --user USER           a user with the rights to upload a package
+  --password PASSWORD   password of the user with the rights to upload a
+                        package
+  --smb_url SMB_URL     Path to an SMB FileShare Distribution Point, in the
+                        form smb://server/mountpoint
+  --smb_user SMB_USER   a user with the rights to upload a package to the SMB
+                        FileShare Distribution Point
+  --smb_pass SMB_PASS   password of the user with the rights to upload a
+                        package to the SMB FileShare Distribution Point
+  --timeout TIMEOUT     set timeout in seconds for HTTP request for
+                        problematic packages
+  --chunksize CHUNKSIZE
+                        set chunk size in megabytes
+  --prefs PREFS         full path to an AutoPkg prefs file containing JSS URL,
+                        API_USERNAME and API_PASSWORD, for example an AutoPkg
+                        preferences file which has been configured for use
+                        with JSSImporter
+                        (~/Library/Preferences/com.github.autopkg.plist) or a
+                        separate plist anywhere (e.g.
+                        ~/.com.company.jcds_upload.plist)
+  -v, --verbose         print verbose output headers
+  --category CATEGORY   a category to assign to the package
+  --info INFO           an info string to assign to the package
+  --notes NOTES         a notes string to assign to the package
+  --reboot_required     Set if the package requires a restart
+  --priority {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}
+                        a priority to assign to the package (default=10)
+  --os_requirement OS_REQUIREMENT
+                        an OS requirements string to assign to the package
+  --required_processor {x86,None}
+                        a required processor to assign to the package.
+                        Acceptable values are 'x86' or 'None'
+  --send_notification   set to send a notification when the package is
+                        installed
+```
 
 Missing arguments (URL, username, password) will be asked for interactively if not already supplied.
 
@@ -70,9 +89,13 @@ Here, we point to the AutoPkg preferences file, whicb should contains the JSS UR
 
     ./jamf_pkg_upload.py --prefs ~/Library/Preferences/com.github.autopkg.plist -vv --replace ~/Library/AutoPkg/Cache/local.pkg.FoldingAtHome/FoldingAtHome-7.5.1.pkg
 
-Here, we point to a custom plist, whicb should contains the JSS URL, API user and password. We specify that the package should be replaced, and supply a category to assign to the package object.
+Here, we point to a custom plist, which should contains the JSS URL, API user and password. We specify that the package should be replaced, and supply a category to assign to the package object.
 
     ./jamf_pkg_upload.py --prefs ../credentials/custom.plist --category Applications --replace ~/Library/AutoPkg/Cache/local.pkg.FoldingAtHome/FoldingAtHome-7.5.1.pkg
+
+Here, we provide more pkg metadata while uploading `Rosetta-2-install-1.0.signed.pkg`:
+
+    ./jamf_pkg_upload.py --prefs /path/to/custom.plist --category Administration --info "uploaded by jamf_pkg_upload $(date)" --notes "created by munkipkg" --priority 5 --reboot_required --required_processor x86 --send_notification /path/to/Rosetta-2-install-1.0.signed.pkg --replace -vvv
 
 Here, we point to the AutoPkg preferences file, whicb should contains the JSS URL, API user and password. We specify multiple packages that we wish to be uploaded in one run.
 
