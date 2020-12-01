@@ -1,10 +1,12 @@
-Users of AutoPkg can use the `JamfScriptUploader.py`, `JamfCategoryUploader.py`, `JamfComputerGroupUploader.py`, `JamfExtensionAttributeUploader.py`, `JamfPackageUploader.py` and `JamfPolicyUploader.py` processor to upload scripts, categories, computer groups, extension attributes, packages and policies (with icons) respectively. It shares the functionality of the standalone scripts, though will only upload one object per process. Multiple processors can be added to a single AutoPkg recipe.
+> Note: these Processors are now hosted in the `autopkg/grahampugh-recipes` repo.
+
+Users of AutoPkg can use the `JamfScriptUploader`, `JamfCategoryUploader`, `JamfComputerGroupUploader`, `JamfExtensionAttributeUploader`, `JamfPackageUploader` and `JamfPolicyUploader` processors to upload scripts, categories, computer groups, extension attributes, packages and policies (with icons) respectively. These Processors share the functionality of the standalone scripts, though will only upload one object per process. Multiple processors can be added to a single AutoPkg recipe.
 
 ## Using the processors
 
-To use these processors, you need to add this repo to your AutoPkg preferences:
+To use these processors, you need to add the `grahampugh-recipes` repo to your AutoPkg preferences:
 
-    autopkg repo-add grahampugh/jamf-upload
+    autopkg repo-add grahampugh-recipes
 
 In a recipe, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
 
