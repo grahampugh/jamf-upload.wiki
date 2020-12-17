@@ -12,4 +12,4 @@ Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki
 
 ## AutoPkg processors
 
-Please go to [AutoPkg Processors](https://github.com/grahampugh/jamf-upload/wiki/Jamf-AutoPkg-Processors)
+Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors)
