@@ -45,7 +45,12 @@ If you are using an SMB Fileshare Distribution Point, you should additionally pr
 - `SMB_USERNAME`
 - `SMB_PASSWORD`
 
-**NOTE: There is no support for copying packages to local repos or multiple distribution points at this time. Raise an Issue if this is important to you.**
+
+#### Notes
+
+- There is no support for copying packages to local repos or multiple distribution points at this time. Raise an Issue if this is important to you.
+
+- Mounting and/or unmounting may fail if you have the **Jamf Admin** app open and connected to the same FileShare that you have configured. It is therefore safest to close **Jamf Admin** before running AutoPkg recipes that use the `JamfPackageUploader` processor.
 
 ## Uploading a package only
 
