@@ -14,7 +14,7 @@ Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki
 
 ## Jamf API Tool
 
-Please go to [jamf-api-tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
+Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
 
 ## AutoPkg processors
 
