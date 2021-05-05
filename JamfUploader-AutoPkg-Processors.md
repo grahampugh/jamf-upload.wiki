@@ -145,15 +145,29 @@ Set `replace_ea` to `True` to overwrite an existing extension attribute. This is
 
 ### Categories in `.jamf` recipes
 
-It is not standard to replace categories once assigned. However, I have made this possible with the `JamfCategoryUploader` processor in case you wish to change the priority of the category while retaining the name. You can assign the `category_priority` key in a `.jamf` recipe. 
+It is not common to update category objects once created. However, I have made this possible with the `JamfCategoryUploader` processor in case you wish to change the priority of the category while retaining the name. You can assign the `category_priority` key in a `.jamf` recipe. 
 
-Set `replace_category` to `True` to replace an existing category when changing priority.
+Set `replace_category` to `True` to replace an existing category object when changing priority.
+
+### Configuration Profiles in `.jamf` recipes
+
+You can create and update configuration profiles with AutoPkg, using the `JamfComputerProfileUploader` processor. As the name suggests, this can only update computer-based configuration profiles, as Mobile Device profiles have a different API endpoint. I would recommend that you only use this method for creating custom profiles. This is because the Jamf Classic API does not allow for the uploading of signed configuration profiles, so any profile that you upload which includes keys managed by Jamf will be mangled. 
+
+There are two ways in which you can create or update a configuration profile: 
+
+- Similar to how you can upload a plist file to the Jamf Pro GUI to provide a custom payload, you can upload the same plist file using the `JamfComputerProfileUploader` processor. As with the GUI, you must additionally provide the profile name, identifier, organisation and description. These can be supplied in the AutoPkg recipe. What actually happens is that the processor compiles a `mobileconfig` file from the details you provided, generating a new UUID, and uploads it. If you are replacing an existing profile (identified by name), the processor will grab the existing UUID from the server and use the same one. It also ensures that the changes are pushed to all devices.
+
+- The other option is to upload a complete `mobileconfig` file, similar to how you use the "Upload" button in the Jamf Pro GUI. In the case you don't need to supply the profile name, identifier, organisation or description, as these should already be embedded in the `mobileconfig` file. Again, if you are replacing an existing profile (identified by name), the processor will grab the existing UUID from the server and use the same one.
+
+Both methods also need you to provide an XML template, similarly to what you provide for policies and smart groups in JamfUpload and JSSImporter recipes. The `mobileconfig` contents are substituted into the template along with name, category and scope. You can also use the template to determine whether the profile should be issued automatically or made available in Self Service. Unfortunately, a bug (or probably more accurately, an oversight) in the Jamf Pro API means that you cannot upload an icon to a Self Service configuration profile.
+
+Set `replace_profile` to `True` to replace an existing configuration profile object.
 
 ## Example recipes
 
-I have published some example/reference `.jamf` recipes at [https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Recipes](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Recipes). To try out these recipes, don't forget to add this repo to your AutoPkg repo-list:
+I have published some example/reference `.jamf` recipes at [grahampugh/recipes-yaml:Jamf_Recipes](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Recipes). To try out these recipes, don't forget to add this repo to your AutoPkg repo-list:
 
-    autopkg repo-add grahampugh/jamf-upload
+    autopkg repo-add grahampugh/recipes-yaml
 
 Then you can try out a recipe, for example the Firefox recipe:
 
@@ -161,4 +175,7 @@ Then you can try out a recipe, for example the Firefox recipe:
     autopkg run -v Firefox.jamf
 
 I encourage you to try verbose runs (`-vv`) and very verbose runs (`-vvv`) to see the extent of output that is made available for debugging.
+
+Example recipes involving scripts and profiles can also be found at [grahampugh/recipes-yaml:Jamf_Script_Recipes](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Script_Recipes) and [grahampugh/recipes-yaml:Jamf_Profile_Recipes](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Profile_Recipes) respectively. The templates are all found in [grahampugh/recipes-yaml:Jamf_Templates](https://github.com/grahampugh/jamf-upload/tree/master/Jamf_Templates).
+
 Please raise issues with the processors in this repo.
