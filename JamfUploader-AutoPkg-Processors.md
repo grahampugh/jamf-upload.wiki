@@ -176,6 +176,6 @@ Then you can try out a recipe, for example the Firefox recipe:
 
 I encourage you to try verbose runs (`-vv`) and very verbose runs (`-vvv`) to see the extent of output that is made available for debugging.
 
-Example recipes involving scripts and profiles can also be found at [autopkg/grahampugh-recipes:Jamf_Script_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/master/Jamf_Script_Recipes) and [autopkg/grahampugh-recipes:Jamf_Profile_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/master/Jamf_Profile_Recipes) respectively. The templates are all found in [autopkg/grahampugh-recipes:Jamf_Templates](https://github.com/autopkg/grahampugh-recipes/tree/master/Jamf_Templates).
+Example recipes involving scripts and profiles can also be found at [autopkg/grahampugh-recipes:Jamf_Script_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/master/Jamf_Script_Recipes) and [grahampugh/recipes-yaml:Jamf_Profile_Recipes](https://github.com/grahampugh/recipes-yaml/tree/main/Jamf_Profile_Recipes) respectively. The templates are all found in [autopkg/grahampugh-recipes:Jamf_Templates](https://github.com/autopkg/grahampugh-recipes/tree/master/Jamf_Templates).
 
 Please raise issues with the processors in this repo.
