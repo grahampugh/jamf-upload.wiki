@@ -108,9 +108,19 @@ Software Restriction arguments
 
 ## Examples:
 
-### Uploading a package
+### Uploading a category
 
 As a minimum, the `--prefs` need to have the Jamf Pro Server credentials in it.
+
+```
+./jamf-upload.sh category \
+    --prefs ~/Library/Preferences/com.github.autopkg.plist \
+    --name JamfUploadTest \
+    --priority 18 \
+    -vv
+```
+
+### Uploading a package
 
 ```
 ./jamf-upload.sh pkg \
