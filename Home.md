@@ -26,4 +26,3 @@ Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jam
 
 Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
 
-`jamf-upload.sh` is a wrapper script for utilising the JamfUploader AutoPkg processors without recipes. My primary use-case for this is testing new features and bugs in the processors, but it could be used for standalone workflows, as a replacement for the Standalone upload scripts.
