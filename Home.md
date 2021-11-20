@@ -22,7 +22,7 @@ Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf
 
 Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors)
 
-## jamf-upload.sh
+## jamf-upload.sh
 
 Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
 
