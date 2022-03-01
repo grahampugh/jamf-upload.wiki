@@ -6,10 +6,6 @@ Additionally, the `jamf_api_tool.py` uses the same framework to facilitate the m
 
 The AutoPkg processors require no additional installation above AutoPkg itself. 
 
-## Jamf API Tool
-
-Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
-
 ## AutoPkg processors
 
 Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors)
@@ -17,6 +13,10 @@ Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jam
 ## jamf-upload.sh
 
 Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
+
+## Jamf API Tool
+
+Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
 
 ---
 
