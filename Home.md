@@ -6,14 +6,6 @@ Additionally, the `jamf_api_tool.py` uses the same framework to facilitate the m
 
 The AutoPkg processors require no additional installation above AutoPkg itself. 
 
-## Standalone upload scripts
-
-Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki/Standalone-Scripts).
-
-The standalone scripts require a python 3 installation.
-
-**Note:** the standalone `jamf_X_uploader.py` scripts may be deprecated in the future. Please see instructions for using the AutoPkg processors as standalone scripts by using the `jamf-upload.sh` wrapper script, below. This will give equivalent functionality to the standalone scripts, without me having to maintain the standalone scripts in addition to the AutoPkg processors.
-
 ## Jamf API Tool
 
 Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
@@ -26,3 +18,13 @@ Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jam
 
 Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
 
+---
+
+## Standalone upload scripts
+
+Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki/Standalone-Scripts).
+
+The standalone scripts require a python 3 installation.
+
+**Note: the standalone `jamf_X_uploader.py` scripts are no longer maintained.**  
+Please see instructions for using the AutoPkg processors as standalone scripts by using the `jamf-upload.sh` wrapper script, below. This will give equivalent functionality to the standalone scripts, without me having to maintain the standalone scripts in addition to the AutoPkg processors.
