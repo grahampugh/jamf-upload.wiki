@@ -1,3 +1,9 @@
+## Deprecation Notice
+
+The standalone scripts are a proof-of-concept that I built before creating the AutoPkg processors. I've now enabled the use of the AutoPkg processors directly (without recipes) by use of the [jamf-upload.sh](jamf-upload.sh) script. These standalone scripts are therefore now mostly obsolete and I do not intend to develop them any more. 
+
+***
+
 The standalone scripts in this repository allow the user to perform API requests with a Jamf Pro server to upload packages, categories, computer groups, scripts, extension attributes and policies.
 
 The scripts require a python 3 installation to run. They also require the `requests` and `certifi` python modules.
