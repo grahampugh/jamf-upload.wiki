@@ -89,8 +89,8 @@ This additional flexibility means a slight increase in complexity of recipes and
 
 There are myriad variations of how you may want your policies in Jamf to look, and what is scoped. As a basis, here I explain how to set up a recipe that replicates the JSSImporter "standard" `.jss` recipe format. This provides the following:
 
-- A category is created with the `CATEGORY` input variable, if not already on the Jamf Pro server.
-- The package is uploaded, with its category determined by the `CATEGORY` input variable.
+- A category is created with the `category_name` input variable, if not already on the Jamf Pro server.
+- The package is uploaded, with its category determined by the `pkg_category` input variable.
 - A Smart Computer Group is created or updated, called `%NAME%-update-smart`, where `NAME` is determined in the input variables of the recipe. Normally, `NAME` corresponds to the Application Name, e.g. `Google Chrome`, `Visual Studio Code`, etc. The default criteria of this group is that a computer is in the `Testing` Computer Group, and the application is installed, but not the current version.
 - A policy is created or updated, called `Install Latest %NAME%`. The policy is given `Testing` category and scoped to the `%NAME%-update-smart` smart group. The install and reinstall buttons are given the label `Install %version%` where `version` was determined in the parent recipes. A Self Service Description is provided. The Self Service Name and Category match the policy name and category respectively.
 - The application icon is uploaded to the policy if it has not previously been uploaded, or the name does not match the existing icon.
