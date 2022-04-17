@@ -9,17 +9,20 @@ Here are the possible options:
 ```
 Usage: 
 ./jamf-upload.sh [object_type] [--help] [arguments]
-
 Valid object types:
     category
     group | computergroup
     profile | computerprofile
     ea | extensionattribute
+    logflush
+    macapp
+    patch
     pkg | package
     policy
     restriction | softwarerestriction
     script
-
+    slack
+    teams
 Arguments:
     --prefs <path>          Inherit AutoPkg prefs file provided by the full path to the file
     -v[vvv]                 Set value of verbosity
@@ -27,18 +30,15 @@ Arguments:
     --user <API_USERNAME>   The API username
     --pass <API_PASSWORD>   The API user's password
     --recipe-dir <RECIPE_DIR>
-
 Category arguments:
     --name <string>         The name
     --priority <int>        The priority
     --replace               Replace existing item
-
 Computer Group arguments:
     --name <string>         The name
     --template <path>       XML template
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
-
 Computer Profile arguments:
     --name <string>         The name
     --template <path>       XML template
@@ -51,19 +51,26 @@ Computer Profile arguments:
     --computergroup <str>   Computer Group to set as target in the profile
     --key X=Y               Substitutable values in the script. Multiple values can be supplied
     --replace               Replace existing item
-
+Dock Item arguments:
+    --name <string>         The name
+    --type <string>         Type of Dock Item - either 'App', 'File' or 'Folder'
+    --path <string>         Path of Dock Item - e.g. 'file:///Applications/Safari.app/'
+    --replace               Replace existing item
 Extension Attribute arguments:
     --name <string>         The name
     --script <path>         Full path of the script to be uploaded
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
-
+Mac App Store App arguments:
+    --name <string>         The name
+    --template <path>       XML template
+    --replace               Replace existing item
 Package arguments:
     --name <string>         The name
-    --pkg <path>            Full path to the package to uplaod
+    --pkg <path>            Full path to the package to upload
     --priority <int>        The priority
     --category <string>     The category. Must exist.
-    --smb-url <url>         URL of the fileshare distribution point (on prem only)
+    --smb-url <url>         URL of the fileshare distribution point (on premises Jamf Pro only)
     --smb-user <SMB_USERNAME>
                             Username with share access
     --smb_pass <SMB_PASSWORD>
@@ -78,7 +85,7 @@ Package arguments:
     --send-notification     Set to send a notification when the package is installed
     --replace-pkg-metadata  Set to replace the pkg metadata if no package is uploaded
     --replace               Replace existing item
-
+    --jcds                  Use v3 API for package upload to JCDS 
 Policy arguments:
     --name <string>         The name
     --template <path>       XML template
@@ -86,7 +93,19 @@ Policy arguments:
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
     --replace-icon          Set to replace the existing icon if it has the same name
-
+Policy Delete arguments:
+    --name <string>         The policy name
+Policy Log Flush arguments:
+    --name <string>         The policy name
+    --interval              The log flush interval
+Patch Policy arguments:
+    --name <string>         The patch policy name
+    --pkg <path>            Name of the package to uplaod
+    --version <string>      The package (or app) version
+    --title <string>        The patch software title
+    --template <path>       XML template
+    --policy <string>       Name of an existing policy containing the desired icon for the patch policy
+    --replace               Replace existing item
 Script arguments:
     --name <string>         The name
     --script <path>         Full path of the script to be uploaded
@@ -94,18 +113,45 @@ Script arguments:
     --script_parameter[4-11]
                             Script parameter labels 
     --replace               Replace existing item
-
 Software Restriction arguments
     --name <string>         The name
     --template <path>       XML template
-    --process_name          Process name to restrict
-    --display_message       Message to display to users when the restriction is invoked
-    --match_exact_process_name
+    --process-name          Process name to restrict
+    --display-message       Message to display to users when the restriction is invoked
+    --match-exact-process-name
                             Match only the exact process name if True
-    --send_notification     Send a notification when the restriction is invoked if True
-    --kill_process          Kill the process when the restriction is invoked if True
-    --delete_executable     Delete the executable when the restriction is invoked if True
+    --send-notification     Send a notification when the restriction is invoked if True
+    --kill-process          Kill the process when the restriction is invoked if True
+    --delete-executable     Delete the executable when the restriction is invoked if True
     --replace               Replace existing item
+Slack arguments:
+    --name <string>         The name
+    --policy-category <string>
+                            The POLICY_CATEGORY
+    --pkg-category <string> The PKG_CATEGORY
+    --pkg_name <string>     The package name
+    --version <string>      The package (or app) version
+    --pkg-uploaded          Pretends that a package was uploaded (sets a value to jamfpackageuploader_summary_result)
+    --policy-uploaded       Pretends that a policy was uploaded (sets a value to jamfpolicyuploader_summary_result)
+    --slack-url <url>       The slack_webhook_url
+    --slack-user <string>   The Slack user to display
+    --icon <url>        The Slack icon URL
+    --channel <string>      The Slack channel to post to
+    --emoji <string>        the Slack icon emoji
+Teams arguments:
+    --name <string>         The name
+    --policy-category <string>
+                            The POLICY_CATEGORY
+    --pkg-category <string> The PKG_CATEGORY
+    --patch_name <string>   The patch policy name
+    --pkg_name <string>     The package name
+    --version <string>      The package (or app) version
+    --patch-uploaded        Pretends that a patch was updated (sets a value to jamfpatchuploader_summary_result)
+    --pkg-uploaded          Pretends that a package was uploaded (sets a value to jamfpackageuploader_summary_result)
+    --policy-uploaded       Pretends that a policy was uploaded (sets a value to jamfpolicyuploader_summary_result)
+    --teams-url <url>       The teams_webhook_url
+    --teams-user <string>   The Teams user to display
+    --icon <url>        The Slack icon URL
 ```
 
 ## Examples:
