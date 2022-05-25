@@ -294,8 +294,8 @@ Any desired version strings can be replaced with `%version%`, which should also 
 
 JamfUploader processors will look in the following locations for your templates (in this order):
 
-1. RecipeOverrides directory/ies
-2. Same directory as the recipe
-3. Same repo (recipe search directory) as the recipe
-4. Parent recipe's repo (recipe search directory) if recipe is an override
+1. The `RecipeOverrides` directory/ies
+2. The same directory as the recipe
+3. Anywhere in the same repo as the recipe (the repo must be in the `RECIPE_SEACH_DIRS`).
+4. Anywhere in the parent recipe's repo, if recipe is an override (the repo must be in the `RECIPE_SEACH_DIRS`).
         
