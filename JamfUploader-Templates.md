@@ -289,3 +289,13 @@ Any desired version strings can be replaced with `%version%`, which should also 
   </maintenance>
 </policy>
 ```
+
+## Where to store templates
+
+JamfUploader processors will look in the following locations for your templates (in this order):
+
+1. RecipeOverrides directory/ies
+2. Same directory as the recipe
+3. Same repo (recipe search directory) as the recipe
+4. Parent recipe's repo (recipe search directory) if recipe is an override
+        
