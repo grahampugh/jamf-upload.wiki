@@ -10,7 +10,9 @@ An easy way to create a new template is to create an object in the Jamf Pro GUI,
 
 ## How to download an API object
 
-One way to download an API object is from the command line. To download an object, you first need to generate a Bearer Token. Use the following command to obtain a Bearer Token. You can use the same account username and password that you are using with JamfUploader.
+The easiest way to download a Policy or Smart Group is using [ExportJamfXML.html](https://gabrielsroka.github.io/ExportJamfXML.html) by Gabriel Sroka. This is a web browser extension that allows you to download the XML directly from the GUI page of the object you want.
+
+Other ways to download an API object are using [Postman](https://www.postman.com) or the command line. You'll need to do this for API object types other than Smart Groups and Policies. To download an object, you first need to generate a Bearer Token (requires Jamf Pro 10.35 or above). Use the following command to obtain a Bearer Token. You can use the same account username and password that you are using with JamfUploader.
 
 ```bash
 curl --request POST --user username:password --silent https://server.name.here/api/v1/auth/token | plutil -extract token raw –
