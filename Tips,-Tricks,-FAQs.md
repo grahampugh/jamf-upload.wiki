@@ -1,6 +1,16 @@
 A loose collection of tips and ideas that may get integrated into more complete documentation in the future.
 
-## How to handle importing a script that genuinely has percent signs in it
+## Do I have to write my JamfUploader recipes in YAML?
+
+No. All AutoPkg recipes can be written in `plist` or `yaml` format. This applies to `.jamf` recipes as well as `.download`, `.pkg`, `.munki`, `.install`, etc. Currently, recipes written in `plist` format should have the suffix `.recipe` or `.recipe.plist`, and recipes in `yaml` format should have the suffix `.recipe.yaml`.
+
+Note that at the time of writing, the AutoPkgr application does not support searching for `yaml`-based recipes or writing Overrides in `yaml` format, though parent recipes can be in `yaml`.
+
+## Can we use JSON or YAML for Policy and Smart Group Templates?
+
+No. The Jamf Classic API requires will only accept XML format (note: not PLIST), so we are stuck with this until the policy and computer group API endpoints are migrated to the Jamf Pro API. 
+
+## How do I handle importing a script that genuinely has percent signs in it?
 
 `JamfScriptUploader` uses the AutoPkg method of variable substitution, where anything between two `%` characters will be substituted. The processor fails if an undefined variable appears. 
 
