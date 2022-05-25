@@ -178,7 +178,7 @@ Scripts (if there are none):
   </scripts>
 ```
 
-And maintenance (if you want a recon after the policy runs:
+And maintenance (if you want a recon after the policy runs):
 ```xml
   <maintenance>
     <recon>true</recon>
