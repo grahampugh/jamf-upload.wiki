@@ -8,7 +8,13 @@ Note that at the time of writing, the AutoPkgr application does not support sear
 
 ## Can we use JSON or YAML for Policy and Smart Group Templates?
 
-No. The Jamf Classic API requires will only accept XML format (note: not PLIST), so we are stuck with this until the policy and computer group API endpoints are migrated to the Jamf Pro API. 
+No. The Jamf Classic API requires will only accept XML format (note: not PLIST), so we are stuck with this until the policy and computer group API endpoints are migrated to the Jamf Pro API.
+
+## All recipes have a `MinimumVersion` key. What is this for and what value should I use?
+
+That is the minimum version of AutoPkg required for using that recipe. Some core AutoPkg features did not appear until a particular version, so that is when it is important. AutoPkg’s `new-recipe` verb uses `1.0` as the default for `.plist`-based recipes.
+
+If you're writing your recipes in `yaml` format, then the minimum is `2.3`, since that is when YAML support was added. 
 
 ## How do I handle importing a script that genuinely has percent signs in it?
 
