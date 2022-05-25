@@ -27,7 +27,7 @@ All the processors require these keys to be populated in your AutoPkg preference
 
 If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups.
 
-The user will need Create, Read, and Update privileges on the following:
+The user will need Create, Read, and Update privileges on some or all of the following:
 
 * Categories
 * Computer Extension Attributes
@@ -38,6 +38,8 @@ The user will need Create, Read, and Update privileges on the following:
 * Packages
 * Policies
 * Scripts
+* Computer Configuration Profiles
+* Mac Applications
 
 If you are using the `jcds_mode` flag in conjunction with JamfPackageUploader, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require Update privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
 
