@@ -88,8 +88,127 @@ You only need to provide a small number of keys that are essential to the policy
   </user_interaction>
 ```
 
-Since we don't need any of this, we can delete the entire thing, or, to be extra sure to remove any earlier non-default values, we can replace it with this:
+If we don't need to set any non-default values in this section, we can delete all these lines. Or, to be extra sure to remove any earlier non-default values, we can replace it with this:
 
 ```xml
   <user_interaction/>
+```
+
+It's quite common to reduce the keys to a bare minimum. The `general` section can often be reduced to:
+
+```xml
+  <general>
+    <name>Install Latest Adium</name>
+    <enabled>true</enabled>
+    <trigger>USER_INITIATED</trigger>
+    <frequency>Ongoing</frequency>
+    <category>
+      <name>Testing</name>
+    </category>
+  </general>
+```
+
+The `scope` section may be reduced to:
+
+```xml
+  <scope>
+    <all_computers>false</all_computers>
+    <computers/>
+    <computer_groups>
+      <computer_group>
+        <name>Adium-update-smart</name>
+      </computer_group>
+    </computer_groups>
+    <exclusions>
+      <computers/>
+      <computer_groups/>
+    </exclusions>
+  </scope>
+```
+Or if the policy is to be scoped to all computers, this section can simply be:
+```xml
+  <scope>
+    <all_computers>true</all_computers>
+  </scope>
+```
+
+Self Service policies can have the `self_service` section reduced to:
+
+```xml
+  <self_service>
+    <use_for_self_service>true</use_for_self_service>
+    <self_service_display_name>Adium</self_service_display_name>
+    <install_button_text>Install 1.5.10.4</install_button_text>
+    <reinstall_button_text>Reinstall 1.5.10.4</reinstall_button_text>
+    <self_service_description>Popular instant messaging client supports a plethora of services.</self_service_description>
+    <force_users_to_view_description>false</force_users_to_view_description>
+    <feature_on_main_page>false</feature_on_main_page>
+    <self_service_categories>
+      <category>
+        <name>Testing</name>
+        <display_in>true</display_in>
+        <feature_in>false</feature_in>
+      </category>
+    </self_service_categories>
+    <notification>false</notification>
+    <notification>Self Service</notification>
+    <notification_subject/>
+    <notification_message/>
+  </self_service>
+```
+
+Package configuration:
+```xml
+  <package_configuration>
+    <packages>
+      <size>1</size>
+      <package>
+        <name>Adium-1.5.10.4.pkg</name>
+      </package>
+    </packages>
+  </package_configuration>
+```
+
+Scripts (if there are none):
+```xml
+  <scripts>
+    <size>0</size>
+  </scripts>
+```
+
+And maintenance (if you want a recon after the policy runs:
+```xml
+  <maintenance>
+    <recon>true</recon>
+  </maintenance>
+```
+
+[Click here](https://gist.github.com/grahampugh/7460b534e0e6189d9c04289cab0de43c) to see the final edited policy.
+
+### Replace unique names with variables
+
+Of course, to become a template, we need to remove the values specific to the item we downloaded and replace them with variables. In AutoPkg, variables are wrapped with percent signs, for example `%POLICY_NAME%`. So, to replace our unique policy name and category with variables:
+
+Before:
+```xml
+  <general>
+    <name>Install Latest Adium</name>
+    <enabled>true</enabled>
+    <frequency>Ongoing</frequency>
+    <category>
+      <name>Testing</name>
+    </category>
+  </general>
+```
+
+After:
+```xml
+  <general>
+    <name>%POLICY_NAME%</name>
+    <enabled>true</enabled>
+    <frequency>Ongoing</frequency>
+    <category>
+      <name>%POLICY_CATEGORY%</name>
+    </category>
+  </general>
 ```
