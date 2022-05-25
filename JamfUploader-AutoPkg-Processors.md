@@ -25,7 +25,10 @@ All the processors require these keys to be populated in your AutoPkg preference
 - `API_USERNAME`
 - `API_PASSWORD`
 
-If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups.
+If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups. 
+
+**NOTE: the API account password must not have an exclamation mark (`!`) in it, otherwise authentication will fail.**
+
 
 The user will need Create, Read, and Update privileges on some or all of the following:
 
