@@ -53,6 +53,23 @@ Editing the XML is a lot easier if you use `xmllint` to format it. Use the follo
 xmllint --format "/path/to/APIFile.xml" > "/path/to/FormattedAPIFile.xml"
 ```
 
+[Click here](https://gist.github.com/grahampugh/dec74b7f7608b09e3206773e083047eb) for an example downloaded Policy XML file.
+
 ### Remove `id` keys
 
-All `id` keys need to be removed from the file. They are not necessary when uploading, and uploads will fail if they are not removed.
+All `id` keys need to be removed from the file. They are not necessary when uploading, and uploads will fail if they are not removed. So remove **all** `id` tags completely:
+
+e.g. 
+Before:
+```xml
+    <category>
+      <id>2</id>
+      <name>Testing</name>
+    </category>
+```
+After:
+```xml
+    <category>
+      <name>Testing</name>
+    </category>
+```
