@@ -59,7 +59,7 @@ xmllint --format "/path/to/APIFile.xml" > "/path/to/FormattedAPIFile.xml"
 
 ### Remove `id` keys
 
-All `id` keys need to be removed from the file. They are not necessary when uploading, and uploads will fail if they are not removed. So remove **all** `id` tags completely:
+All `id` keys need to be removed from the file. Providing `id` values are not necessary when uploading, and uploads will fail if they are not removed. So remove **all** `id` tags completely (note there are no `id` keys in Smart Groups):
 
 e.g. 
 Before:
@@ -78,7 +78,9 @@ After:
 
 ### Remove unnecessary sections
 
-You only need to provide a small number of keys that are essential to the policy. Everything else can be removed, with the slight caveat that if values in a section had previously been provided, and you remove the entire section before uploading the template to the same ID, the earlier values will remain. You can instead provide an empty tag for that section. As an example, here is the downloaded `user_interaction` section:
+You only need to provide a small number of keys that are essential to the API object. Everything else can be removed, with the slight caveat that if values in a section had previously been provided, and you remove the entire section before uploading the template to the same ID, the earlier values will remain. You can instead provide an empty tag for that section (Note: there are no unnecessary sections in Smart Groups).
+
+As an example, we will look at the downloaded "Install Latest Adium" policy we linked to above. Here is the `user_interaction` section:
 
 ```xml
   <user_interaction>
