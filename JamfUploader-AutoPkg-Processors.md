@@ -185,6 +185,8 @@ Example recipes involving scripts and profiles can also be found at [autopkg/gra
 
 - Mounting and/or unmounting may fail if you have the **Jamf Admin** app open and connected to the same FileShare that you have configured. It is therefore safest to close **Jamf Admin** before running AutoPkg recipes that use the `JamfPackageUploader` processor.
 
+- An API account password must not have an exclamation mark (`!`) in it, otherwise authentication will fail.
+
 ## Raising issues and bug reports
 
 Please raise any new issues concerning the processors in this repo, **not** in `autopkg/grahampugh-recipes`.
