@@ -231,7 +231,7 @@ Any desired version strings can be replaced with `%version%`, which should also 
     <reinstall_button_text>Reinstall %version%</reinstall_button_text>
 ```
 
-[Click here] for the same policy template with all values substituted for variables. This file is now ready for use as your policy template.
+[Click here](https://gist.github.com/grahampugh/aedf75564e7c2cde3202b774a90e98f0) for the same policy template with all values substituted for variables. This file is now ready for use as your policy template.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
