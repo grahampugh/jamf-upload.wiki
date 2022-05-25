@@ -73,3 +73,23 @@ After:
       <name>Testing</name>
     </category>
 ```
+
+### Remove unnecessary sections
+
+You only need to provide a small number of keys that are essential to the policy. Everything else can be removed, with the slight caveat that if values in a section had previously been provided, and you remove the entire section before uploading the template to the same ID, the earlier values will remain. You can instead provide an empty tag for that section. As an example, here is the downloaded `user_interaction` section:
+
+```xml
+  <user_interaction>
+    <message_start/>
+    <allow_users_to_defer>false</allow_users_to_defer>
+    <allow_deferral_until_utc/>
+    <allow_deferral_minutes>0</allow_deferral_minutes>
+    <message_finish/>
+  </user_interaction>
+```
+
+Since we don't need any of this, we can delete the entire thing, or, to be extra sure to remove any earlier non-default values, we can replace it with this:
+
+```xml
+  <user_interaction/>
+```
