@@ -51,6 +51,7 @@ If you are using an SMB Fileshare Distribution Point, you should additionally pr
 - `SMB_USERNAME`
 - `SMB_PASSWORD`
 
+If you use the `JamfPolicyDeleter` processor, you will need to add Delete permissions to Policies.
 
 #### Notes
 
