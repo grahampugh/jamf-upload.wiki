@@ -53,12 +53,6 @@ If you are using an SMB Fileshare Distribution Point, you should additionally pr
 
 If you use the `JamfPolicyDeleter` processor, you will need to add Delete permissions to Policies.
 
-#### Notes
-
-- There is no support for copying packages to local repos or multiple distribution points at this time. Raise an Issue if this is important to you.
-
-- Mounting and/or unmounting may fail if you have the **Jamf Admin** app open and connected to the same FileShare that you have configured. It is therefore safest to close **Jamf Admin** before running AutoPkg recipes that use the `JamfPackageUploader` processor.
-
 ## Uploading a package only
 
 For people who just want to upload a package, `JamfPackageUploader.py` can be run as a post-processor, e.g.:
@@ -185,4 +179,12 @@ I encourage you to try verbose runs (`-vv`) and very verbose runs (`-vvv`) to se
 
 Example recipes involving scripts and profiles can also be found at [autopkg/grahampugh-recipes:Jamf_Script_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Script_Recipes) and [grahampugh/recipes-yaml:Jamf_Profile_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Profile_Recipes) respectively. The templates are all found in [autopkg/grahampugh-recipes:Jamf_Templates](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Templates).
 
-Please raise issues with the processors in this repo.
+## Known issues
+
+- There is no support for copying packages to local repos or multiple distribution points at this time. Raise an Issue if this is important to you.
+
+- Mounting and/or unmounting may fail if you have the **Jamf Admin** app open and connected to the same FileShare that you have configured. It is therefore safest to close **Jamf Admin** before running AutoPkg recipes that use the `JamfPackageUploader` processor.
+
+## Raising issues and bug reports
+
+Please raise any new issues concerning the processors in this repo, **not** in `autopkg/grahampugh-recipes`.
