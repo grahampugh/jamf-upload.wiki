@@ -17,7 +17,7 @@ Other ways to download an API object are using [Postman](https://www.postman.com
 ```bash
 curl --request POST --user username:password --silent https://server.name.here/api/v1/auth/token | plutil -extract token raw –
 ```
-_(Source: [Der Flounder](https://derflounder.wordpress.com/category/jamf-pro-classic-api/))_
+  _(Source: [Der Flounder](https://derflounder.wordpress.com/category/jamf-pro-classic-api/))_
 
 Once you have the token, you can obtain an API item with the following command. You will need to substitute your Jamf Pro URL, the `BEARER_TOKEN`, the `API_OBJECT_TYPE` and supply the `ID` of the item you want to download:
 
@@ -134,7 +134,7 @@ Or if the policy is to be scoped to all computers, this section can simply be:
   </scope>
 ```
 
-Self Service policies can have the `self_service` section reduced to:
+Self Service policies can have the `self_service` section reduced to the following. Note that the `self_service_icon` section should be removed, because you cannot supply a policy icon directly from a URL (this is handled separately in the JamfPolicyUploader processor - you have to put the icon in your repo):
 
 ```xml
   <self_service>
