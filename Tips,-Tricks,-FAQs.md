@@ -10,7 +10,7 @@ Note that at the time of writing, the AutoPkgr application does not support sear
 
 No. The Jamf Classic API requires will only accept XML format (note: not PLIST), so we are stuck with this until the policy and computer group API endpoints are migrated to the Jamf Pro API.
 
-## All recipes have a `MinimumVersion` key. What is this for and what value should I use?
+## All recipes have a `MinimumVersion` key. What is this for and what value should I use?
 
 That is the minimum version of AutoPkg required for using that recipe. Some core AutoPkg features did not appear until a particular version, so that is when it is important. AutoPkg’s `new-recipe` verb uses `1.0` as the default for `.plist`-based recipes.
 
