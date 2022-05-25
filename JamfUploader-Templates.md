@@ -38,7 +38,7 @@ The appropriate object types are as follows:
 Example:
 
 ```bash
-curl --request GET --header "authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdXRoZW50aWNhdGVkLWFwcCI6IkdFTkVSSUMiLCJhdXRoZW50aWNhdGlvbi10eXBlIjoiSlNTIiwiZ3JvdXBzIjpbXSwic3ViamVjdC10eXBlIjoiSlNTX1VTRVJfSUQiLCJ0b2tlbi11dWlkIjoiYzE2NGU3NTAtNDNkNC00NDA2LThiMTMtZmYzNTg1MDQ5ZWYwIiwibGRhcC1zZXJ2ZXItaWQiOi0xLCJzdWIiOiIxIiwiZXhwIjoxNjUzNTA2ODEzfQ.WwmLRPchtl9q2C3uVpdj6I0Az5Iz_hfB1jDlpQcs_ZY" --header 'Accept: application/xml' https://jssimporter.jamfcloud.com/JSSResource/policies/id/133 | xmllint - > "~/Downloads/Policy133APIFile.xml"
+curl --request GET --header "authorization: Bearer PASTEDTOKENHERE" --header 'Accept: application/xml' https://server.name.here/JSSResource/policies/id/133 | xmllint - > "~/Downloads/Policy133APIFile.xml"
 ```
 
 ## How to convert a downloaded API object file into a template
