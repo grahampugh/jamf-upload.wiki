@@ -212,3 +212,78 @@ After:
     </category>
   </general>
 ```
+
+The package name is provided as follows, since the `pkg_name` variable is supplied by a parent `.pkg` recipe:
+```xml
+  <package_configuration>
+    <packages>
+      <size>1</size>
+      <package>
+        <name>%pkg_name%</name>
+      </package>
+    </packages>
+  </package_configuration>
+```
+
+Any desired version strings can be replaced with `%version%`, which should also have been provided in a parent recipe. For example:
+```xml
+    <install_button_text>Install %version%</install_button_text>
+    <reinstall_button_text>Reinstall %version%</reinstall_button_text>
+```
+
+[Click here] for the same policy template with all values substituted for variables. This file is now ready for use as your policy template.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<policy>
+  <general>
+    <name>%POLICY_NAME%</name>
+    <enabled>true</enabled>
+    <frequency>Ongoing</frequency>
+    <category>
+      <name>%POLICY_CATEGORY%</name>
+    </category>
+  </general>
+  <scope>
+    <all_computers>false</all_computers>
+    <computers/>
+    <computer_groups>
+      <computer_group>
+        <name>%GROUP_NAME%</name>
+      </computer_group>
+    </computer_groups>
+    <exclusions>
+      <computers/>
+      <computer_groups/>
+    </exclusions>
+  </scope>
+  <self_service>
+    <use_for_self_service>true</use_for_self_service>
+    <self_service_display_name>%SELF_SERVICE_DISPLAY_NAME%</self_service_display_name>
+    <install_button_text>Install %version%</install_button_text>
+    <reinstall_button_text>Reinstall %version%</reinstall_button_text>
+    <self_service_description>%SELF_SERVICE_DESCRIPTION%</self_service_description>
+    <force_users_to_view_description>false</force_users_to_view_description>
+    <feature_on_main_page>false</feature_on_main_page>
+    <self_service_categories>
+      <category>
+        <name>%POLICY_CATEGORY%</name>
+      </category>
+    </self_service_categories>
+  </self_service>
+  <package_configuration>
+    <packages>
+      <size>1</size>
+      <package>
+        <name>%pkg_name%</name>
+      </package>
+    </packages>
+  </package_configuration>
+  <scripts>
+    <size>0</size>
+  </scripts>
+  <maintenance>
+    <recon>true</recon>
+  </maintenance>
+</policy>
+```
