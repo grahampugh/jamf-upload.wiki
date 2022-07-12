@@ -126,29 +126,32 @@ Unlike JSSImporter, Scripts and Extension Attributes do not require XML template
 
 For scripts, the following keys are assignable:
 
-- `script_path`
-- `script_category`
-- `script_priority`
-- `osrequirements`
-- `script_info`
-- `script_notes`
-- `script_parameter4`
-- `script_parameter5`
-- `script_parameter6`
-- `script_parameter7`
-- `script_parameter8`
-- `script_parameter9`
-- `script_parameter10`
-- `script_parameter11`
-
-Set `replace_script` to `True` to overwrite an existing script. This is set to `False` by default.
+| Key                  | Default Value | Description                            |
+|----------------------|---------------|----------------------------------------|
+| `script_path`        |               | Full path to the script to be uploaded |
+| `script_name`        | filename      | Name of the script in Jamf             |
+| `script_category`    |               | Script category                        |
+| `script_priority`    | AFTER         | Script priority (BEFORE or AFTER)      |
+| `osrequirements`     |               | Script OS requirements                 |
+| `script_info`        |               | Script info field                      |
+| `script_notes`       |               | Script notes field                     |
+| `script_parameter4`  |               | Script parameter 4 title               |
+| `script_parameter5`  |               | Script parameter 5 title               |
+| `script_parameter6`  |               | Script parameter 6 title               |
+| `script_parameter7`  |               | Script parameter 7 title               |
+| `script_parameter8`  |               | Script parameter 8 title               |
+| `script_parameter9`  |               | Script parameter 9 title               |
+| `script_parameter10` |               | Script parameter 10 title              |
+| `script_parameter11` |               | Script parameter 11 title              |
+| `replace_script`     | False         | Overwrite an existing script if True.  |
 
 For extension attributes, the following keys are assignable:
 
-- `ea_name`
-- `ea_script_path`
-
-Set `replace_ea` to `True` to overwrite an existing extension attribute. This is set to `False` by default.
+| Key                  | Default Value | Description                             |
+|----------------------|---------------|-----------------------------------------|
+| `ea_name`            |               | Extension Attribute name                |
+| `ea_script_path`     |               | Full path to the script to be uploaded  |
+| `replace_ea`         | False         | Overwrite an existing category if True. |
 
 ### Categories in `.jamf` recipes
 
