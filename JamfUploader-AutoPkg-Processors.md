@@ -59,7 +59,7 @@ If you are using Jamf Cloud or other Cloud Distribution Point, you do not need t
 
 If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
 
-- `SMB_URL`
+- `SMB_URL` - this must be the full URL including share name, e.g. `smb://my.dp.server.com/JPShare`.
 - `SMB_USERNAME`
 - `SMB_PASSWORD`
 
