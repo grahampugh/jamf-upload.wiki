@@ -25,12 +25,18 @@ All the processors require these keys to be populated in your AutoPkg preference
 - `API_USERNAME`
 - `API_PASSWORD`
 
+> `JSS_URL` means the URL of your Jamf Pro server in its full form, without a trailing slash, e.g.:
+>
+> - `https://myserver.jamfcloud.com`
+> - `https://jamfpro.myorg.com:8443`
+> - `https://jamfpro.myorg.com/instance`
+
 If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups. 
 
 **NOTE: the API account password must not have an exclamation mark (`!`) in it, otherwise authentication will fail.**
 
 
-The user will need Create, Read, and Update privileges on some or all of the following:
+The user will need Create, Read, and Update privileges on some or all of the following, depending which processors you use:
 
 * Jamf Pro Server Objects:
   * Categories
@@ -58,6 +64,8 @@ If you are using an SMB Fileshare Distribution Point, you should additionally pr
 - `SMB_PASSWORD`
 
 If you use the `JamfPolicyDeleter` processor, you will need to add Delete permissions to Policies.
+
+If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`  
 
 ## Uploading a package only
 
