@@ -49,6 +49,8 @@ The user will need Create, Read, and Update privileges on some or all of the fol
   * Scripts
   * macOS Configuration Profiles
   * Mac Applications
+  * Patch Policies
+  * Patch Software Titles (required by JamfPatchUploader) 
 
 * Jamf Pro Server Settings: 
   * Cloud Distribution Point (only needs "Read")
