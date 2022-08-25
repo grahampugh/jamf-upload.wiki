@@ -46,3 +46,7 @@ missing <- pkgs[!(pkgs ${percent}in${percent} installed.packages()[,"Package"])]
 ```
 
 The script now imports fine and still runs perfectly. In this case, I had to ensure that the heredoc was not literal, so use `<< EOF` not `<< 'EOF'`.
+
+## How do I setup AutoPkgr to use JamfUploader?
+
+AutoPkgr is not currently configuring JamfUploader properly. Please follow the manual configuration instructions, as described in the wiki here: [Jamf Credentials](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors#jamf-credentials).
