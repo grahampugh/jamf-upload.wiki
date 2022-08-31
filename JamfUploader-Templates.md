@@ -298,6 +298,6 @@ JamfUploader processors will look in the following locations for your templates 
 
 1. The `RecipeOverrides` directory/ies
 2. The same directory as the recipe
-3. Anywhere in the same repo as the recipe (the repo must be in the `RECIPE_SEACH_DIRS`).
-4. Anywhere in the parent recipe's repo, if recipe is an override (the repo must be in the `RECIPE_SEACH_DIRS`).
+3. Anywhere in the same repo as the recipe (the repo must be in the `RECIPE_SEARCH_DIRS`).
+4. Anywhere in the parent recipe's repo, if recipe is an override (the repo must be in the `RECIPE_SEARCH_DIRS`).
         
