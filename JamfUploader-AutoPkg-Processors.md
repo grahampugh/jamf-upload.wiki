@@ -17,9 +17,11 @@ In a recipe, you call the processor as follows (in this example we are calling `
         <string>com.github.grahampugh.jamf-upload.processors/JamfPackageUploader</string>
     </dict>
 
-### Jamf Credentials
+### Jamf Account Credentials
 
-All the processors require these keys to be populated in your AutoPkg preferences, Input variables, or by command line keys: 
+If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups. 
+
+All the processors require these keys to be populated in your AutoPkg preferences, `Input` variables, or by command line keys: 
 
 - `JSS_URL`
 - `API_USERNAME`
@@ -31,12 +33,29 @@ All the processors require these keys to be populated in your AutoPkg preference
 > - `https://jamfpro.myorg.com:8443`
 > - `https://jamfpro.myorg.com/instance`
 
-If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups. 
+The easiest way to add these to your AutoPkg preferences is with the `defaults` command. For example:
 
-**NOTE: the API account password must not have an exclamation mark (`!`) in it, otherwise authentication will fail.**
+    defaults write ~/Library/Preferences/com.github.autopkg.plist JSS_URL "https://myjamfserver.com"
+    defaults write ~/Library/Preferences/com.github.autopkg.plist API_USERNAME AutoPkg
+    defaults write ~/Library/Preferences/com.github.autopkg.plist API_PASSWORD AVerySecretThing123
 
+If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
 
-The user will need Create, Read, and Update privileges on some or all of the following, depending which processors you use:
+If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
+
+- `SMB_URL` - this must be the full URL including share name, e.g. `smb://my.dp.server.com/JPShare`.
+- `SMB_USERNAME`
+- `SMB_PASSWORD`
+
+For example:
+
+    defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_URL "smb://myjamfdp.com/JPShare"
+    defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_USERNAME jamfuser
+    defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_PASSWORD AVerySecretThing456
+
+### Jamf Account Privileges
+
+It is recommended to give the service account only the permissions it needs to do its work. The service account will need `Create`, `Read`, and `Update` privileges on some or all of the following, depending which processors you use:
 
 * Jamf Pro Server Objects:
   * Categories
@@ -57,17 +76,9 @@ The user will need Create, Read, and Update privileges on some or all of the fol
 
 If you are using the `jcds_mode` flag in conjunction with JamfPackageUploader, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require Update privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
 
-If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
+If you use the `JamfPolicyDeleter` processor, you will need to add `Delete` permissions to Policies.
 
-If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
-
-- `SMB_URL` - this must be the full URL including share name, e.g. `smb://my.dp.server.com/JPShare`.
-- `SMB_USERNAME`
-- `SMB_PASSWORD`
-
-If you use the `JamfPolicyDeleter` processor, you will need to add Delete permissions to Policies.
-
-If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`  
+If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`
 
 ## Uploading a package only
 
