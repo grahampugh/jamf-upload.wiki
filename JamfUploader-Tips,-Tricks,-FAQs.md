@@ -1,5 +1,11 @@
 A loose collection of tips and ideas that may get integrated into more complete documentation in the future.
 
+## How do I setup AutoPkgr to use JamfUploader?
+
+AutoPkgr is not currently configuring JamfUploader properly. Please follow the manual configuration instructions, as described in the wiki here: [Jamf Credentials](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors#jamf-credentials).
+
+Note that at the time of writing, the AutoPkgr application does not support searching for `yaml`-based recipes or writing Overrides in `yaml` format, though parent recipes can be in `yaml`.
+
 ## Do I have to write my JamfUploader recipes in YAML?
 
 No. All AutoPkg recipes can be written in `plist` or `yaml` format. This applies to `.jamf` recipes as well as `.download`, `.pkg`, `.munki`, `.install`, etc. Currently, recipes written in `plist` format should have the suffix `.recipe` or `.recipe.plist`, and recipes in `yaml` format should have the suffix `.recipe.yaml`.
@@ -47,6 +53,3 @@ missing <- pkgs[!(pkgs ${percent}in${percent} installed.packages()[,"Package"])]
 
 The script now imports fine and still runs perfectly. In this case, I had to ensure that the heredoc was not literal, so use `<< EOF` not `<< 'EOF'`.
 
-## How do I setup AutoPkgr to use JamfUploader?
-
-AutoPkgr is not currently configuring JamfUploader properly. Please follow the manual configuration instructions, as described in the wiki here: [Jamf Credentials](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors#jamf-credentials).
