@@ -53,6 +53,40 @@ For example:
     defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_USERNAME jamfuser
     defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_PASSWORD AVerySecretThing456
 
+Note that local folders instead of SMB shares can be specified (coming soon!). Use the `SMB_URL` key but supply a `file` path instead, e.g. `file://path/to/my/repo`. You currently have to supply dummy values for `SMB_USERNAME` and `SMB_PASSWORD` - these will be ignored but are required.
+
+### Advanced Settings for distribution points (coming soon!)
+
+If you are using multiple File Share Distribution Points, you have two options for supplying the credentials.
+
+In the AutoPkg prefs file, you can provide an array of dictionaries with the key name `SMB_SHARES`, containing `SMB_URL`, `SMB_USERNAME` and `SMB_PASSWORD` for each File Share Distribution Point, as shown below. The array can have as many entries as required:
+
+```xml
+	<key>SMB_SHARES</key>
+	<array>
+		<dict>
+			<key>SMB_URL</key>
+			<string>smb://my.dist.point/JamfShare</string>
+			<key>SMB_USERNAME</key>
+			<string>jamfadmin</string>
+			<key>SMB_PASSWORD</key>
+			<string>password</string>
+		</dict>
+		<dict>
+			<key>SMB_URL</key>
+			<string>smb://second.dist.point/JPShare</string>
+			<key>SMB_USERNAME</key>
+			<string>jamfadmin</string>
+			<key>SMB_PASSWORD</key>
+			<string>password2</string>
+		</dict>
+	</array>
+```
+
+Alternatively, you can supply keys directly in the form `SMB_URL`, `SMB_USERNAME`, `SMB_PASSWORD` for the first DP, `SMB2_URL`, `SMB2_USERNAME`, `SMB2_PASSWORD` for the second DP, and so on. Any keys supplied in this form will override the `SMB_SHARES` array entirely. The advantage of using these keys directly is that they can be overridden, supplied directly in recipes, overrides, recipe lists or at the command line.
+
+If you are using both a Cloud Distribution Point and SMB shares, you need to set the key `CLOUD_DP` to `Enabled` or the string `True`. This is not necessary if you are only using a Cloud Distribution Point.
+
 ### Jamf Account Privileges
 
 It is recommended to give the service account only the permissions it needs to do its work. The service account will need `Create`, `Read`, and `Update` privileges on some or all of the following, depending which processors you use:
