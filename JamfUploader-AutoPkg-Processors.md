@@ -87,6 +87,8 @@ Alternatively, you can supply keys directly in the form `SMB_URL`, `SMB_USERNAME
 
 If you are using both a Cloud Distribution Point and SMB shares, you need to set the key `CLOUD_DP` to `Enabled` or the string `True`. This is not necessary if you are only using a Cloud Distribution Point.
 
+    defaults write ~/Library/Preferences/com.github.autopkg.plist CLOUD_DP Enabled
+
 ### Jamf Account Privileges
 
 It is recommended to give the service account only the permissions it needs to do its work. The service account will need `Create`, `Read`, and `Update` privileges on some or all of the following, depending which processors you use:
