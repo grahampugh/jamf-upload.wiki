@@ -85,9 +85,9 @@ In the AutoPkg prefs file, you can provide an array of dictionaries with the key
 
 Alternatively, you can supply keys directly in the form `SMB_URL`, `SMB_USERNAME`, `SMB_PASSWORD` for the first DP, `SMB2_URL`, `SMB2_USERNAME`, `SMB2_PASSWORD` for the second DP, and so on. Any keys supplied in this form will override the `SMB_SHARES` array entirely. The advantage of using these keys directly is that they can be overridden, supplied directly in recipes, overrides, recipe lists or at the command line.
 
-If you are using both a Cloud Distribution Point and SMB shares, you need to set the key `CLOUD_DP` to `Enabled` or the string `True`. This is not necessary if you are only using a Cloud Distribution Point.
+If you are using both a Cloud Distribution Point and SMB shares, you need to set the key `CLOUD_DP` to `True`. This is not necessary if you are only using a Cloud Distribution Point.
 
-    defaults write ~/Library/Preferences/com.github.autopkg.plist CLOUD_DP Enabled
+    defaults write ~/Library/Preferences/com.github.autopkg.plist CLOUD_DP -bool True
 
 ### Jamf Account Privileges
 
