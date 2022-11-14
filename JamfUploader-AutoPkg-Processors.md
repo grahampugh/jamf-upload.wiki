@@ -53,9 +53,9 @@ For example:
     defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_USERNAME jamfuser
     defaults write ~/Library/Preferences/com.github.autopkg.plist SMB_PASSWORD AVerySecretThing456
 
-Note that local folders instead of SMB shares can be specified (coming soon!). Use the `SMB_URL` key but supply a `file` path instead, e.g. `file://path/to/my/repo`. You currently have to supply dummy values for `SMB_USERNAME` and `SMB_PASSWORD` - these will be ignored but are required.
+Note that local folders instead of SMB shares can be specified. Use the `SMB_URL` key but supply a `file` path instead, e.g. `file://path/to/my/repo`. You currently have to supply dummy values for `SMB_USERNAME` and `SMB_PASSWORD` - these will be ignored but are required.
 
-### Advanced Settings for distribution points (coming soon!)
+### Advanced Settings for distribution points
 
 If you are using multiple File Share Distribution Points, you have two options for supplying the credentials.
 
@@ -132,7 +132,7 @@ The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same 
 
 > Note that you don't have control over the package name if you upload a package directly from a `.download` recipe. You can override the `pkg_name` key in the command line, but there is no way to populate the `version` key into the `pkg_name` key by this method. If no version is provided in a `.download` recipe I recommend that you use or create a `.pkg` recipe to achieve this.
 
-## Alternative to JSSImporter
+## JamfUploader as an alternative to JSSImporter
 
 These processors can be used instead of JSSImporter to perform an analogous workflow. The modular processors mean there is a higher degree of flexibility than JSSmporter. For example:
 
