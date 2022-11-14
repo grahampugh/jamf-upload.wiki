@@ -1,4 +1,4 @@
-> Note: these Processors are now hosted in the `autopkg/grahampugh-recipes` repo.
+> Note: these Processors are hosted in the `autopkg/grahampugh-recipes` repo.
 
 Users of AutoPkg can use the `JamfScriptUploader`, `JamfCategoryUploader`, `JamfComputerGroupUploader`, `JamfExtensionAttributeUploader`, `JamfPackageUploader` and `JamfPolicyUploader` processors to upload scripts, categories, computer groups, extension attributes, packages and policies (with icons) respectively. These Processors share the functionality of the standalone scripts, though will only upload one object per process. Multiple processors can be added to a single AutoPkg recipe.
 
