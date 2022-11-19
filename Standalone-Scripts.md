@@ -42,7 +42,7 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   --replace             overwrite an existing uploaded package
-  --nscurl              use curl instead of curl
+  --nscurl              use nscurl instead of curl
   --requests            use requests instead of curl
   --direct              use direct upload to JCDS (experimental, will not work
                         if JCDS is not primary distribution point)
