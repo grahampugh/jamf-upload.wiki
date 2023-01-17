@@ -105,14 +105,16 @@ It is recommended to give the service account only the permissions it needs to d
   * macOS Configuration Profiles
   * Mac Applications
   * Patch Policies
-  * Patch Software Titles (required by JamfPatchUploader) 
+  * Patch Software Titles (required by `JamfPatchUploader`) 
 
 * Jamf Pro Server Settings: 
   * Cloud Distribution Point (only needs "Read")
 
-If you are using the `jcds_mode` flag in conjunction with JamfPackageUploader, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require Update privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
+If you are using the `jcds_mode` flag in conjunction with `JamfPackageUploader`, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require `Update` privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
 
 If you use the `JamfPolicyDeleter` processor, you will need to add `Delete` permissions to Policies.
+
+If you use the `JamfPolicyLogFlusher` processor, you will need to add `Delete` permissions to Policies and enable `Flush Policy Logs` in the Jamf Pro Server Actions.
 
 If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`
 
