@@ -133,7 +133,7 @@ It is recommended to give the service account only the permissions it needs to d
 * Jamf Pro Server Settings: 
   * Cloud Distribution Point (only needs "Read")
 
-If you are using the `jcds_mode` flag in conjunction with `JamfPackageUploader`, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require `Update` privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
+If you are using the `jcds_mode` flag in conjunction with `JamfPackageUploader`, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require `Read` and `Update` privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
 
 If you use the `JamfPolicyDeleter` processor, you will need to add `Delete` permissions to Policies.
 
