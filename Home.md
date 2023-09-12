@@ -23,6 +23,47 @@ Please go to [JamfUploader AutoPkg Processors](https://github.com/grahampugh/jam
 
 Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
 
+### Other resources and honourable mentions
+
+The JamfUploader project has been mentioned in various blog posts and presentations. Here are some I found, please feel free to send me any missing links:
+
+- [JamfUploader - new AutoPkg processors for importing packages to Jamf Pro](https://grahamrpugh.com/2020/12/14/introducing-jamf-upload.html), blog post by Graham Pugh.
+- [Integrating AutoPkg into Jamf Pro](https://maclabs.jazzace.ca/2020/12/29/integrating-autopkg-jamfpro.html), blog post by Anthony Reimer.
+- [YAML-formatted AutoPkg recipes can now be run natively without conversion to plist](https://grahamrpugh.com/2021/03/02/autopkg-native-yaml-recipes.html), blog post by Graham Pugh.
+- [JNUC Presentation - 21 October 2021 - Making package uploading and deployment easier with JamfUploader](https://grahamrpugh.com/2021/10/21/jnuc-presentation-jamfuploader-session.html), conference presentation by Anthony Reimer and Graham Pugh.
+- [How do changes to the Jamf Pro API authentication affect JamfUploader and JSSImporter?](https://grahamrpugh.com/2022/02/16/jssimporter-jamf-pro-api-token-auth.html), blog post by Graham Pugh.
+- [JamfPackageUploader 'JCDS-mode' for a new way to upload packages to Jamf Cloud](https://grahamrpugh.com/2022/04/19/jamfuploader-jcds-mode.html), blog post by Graham Pugh.
+- [JamfRecipeMaker - use AutoPkg to make Jamf recipes automatically!](https://grahamrpugh.com/2022/05/03/jamf-recipe-maker.html), blog post by Graham Pugh.
+- [Comparing a JamfUploader recipe to a standard JSSImporter recipe](https://grahamrpugh.com/2022/05/13/jss-to-jamf-recipes.html), blog post by Graham Pugh.
+- [Stage packages to production with AutoPkg and JamfUploader](https://grahamrpugh.com/2022/07/10/staging-jamf-recipes-to-production.html), blog post by Graham Pugh.
+- [Create Dock Items With Autopkg](https://blog.eisenschmiede.com/posts/create-dock-items-with-autopkg/), blog post by Marcel Kessler.
+- [JamfPatchUploader: Automate Jamf’s Patch Management with AutoPkg](https://blog.eisenschmiede.com/posts/jamfpatchuploader-automate-jamfs-patch-management-with-autopkg/), blog post by Marcel Kessler.
+- [MacAdmins Presentation - 14 July 2022 - Demystifying JamfUploader](https://grahamrpugh.com/2022/07/22/macadmins-presentation-jamfuploader.html), conference presentation by Anthony Reimer and Graham Pugh.
+- [Demystifying JamfUploader at MacAdmins](https://maclabs.jazzace.ca/2022/07/14/jamfuploader.html), blog post by Anthony Reimer.
+- [MacAdmins Podcast, Episode 276: Big Changes to Jamf APIs and JSSImporter](https://grahamrpugh.com/2022/08/19/macadmins-podcast.html), MacAdmins Podcast appearance by Graham Pugh.
+- [JamfPatchUploader: Manually manage Patch Policies](https://blog.eisenschmiede.com/posts/jamfpatchuploader-manually-manage-patch-policies/), blog post by Marcel Kessler.
+- [Clean up your packages in Jamf Pro automatically with JamfPackageCleaner](https://grahamrpugh.com/2023/04/25/JamfPackageCleaner.html), blog post by Graham Pugh.
+- [Introducing JCDS 2.0 for uploading packages to Jamf Pro Cloud distribution points](https://grahamrpugh.com/2023/08/21/introducing-jcds2.html), blog post by Graham Pugh.
+
+
+The following people have contributed significantly to this project:
+
+- @zackn9ne - early contributions to the python project.
+- @MLBZ521 - various functionality improvements and bug fixes
+- @Marschelloss - added the JamfPatchUploader and JamfDockItemUploader processors
+- @jc0b - added the JamfUploaderTeamsNotifier processor
+- @everettallen - additional help with Notifier processors
+- @novaksam - helped provide code to support multiple package distribution points
+- @mosen and @rodgerramjet - provided the logic for `jcds_mode`
+- @cr3ation - added the JamfPackageCleaner processor
+
+A special mention to @jazzace, who has contributed to the project's documentation and knowledge sharing in many ways. @mpanighetti also helped with documentation.
+
+Many other people have also made contributions to this project, be that via GitHub PRs, Issues, or feedback in the MacAdmins Slack. Thank you all!
+
+
+
+
 ---
 
 ## Additional Resources
