@@ -30,6 +30,7 @@ The JamfUploader project has been mentioned in various blog posts and presentati
 - [JamfUploader - new AutoPkg processors for importing packages to Jamf Pro](https://grahamrpugh.com/2020/12/14/introducing-jamf-upload.html), blog post by Graham Pugh.
 - [Integrating AutoPkg into Jamf Pro](https://maclabs.jazzace.ca/2020/12/29/integrating-autopkg-jamfpro.html), blog post by Anthony Reimer.
 - [YAML-formatted AutoPkg recipes can now be run natively without conversion to plist](https://grahamrpugh.com/2021/03/02/autopkg-native-yaml-recipes.html), blog post by Graham Pugh.
+- [AutoPkg - verify and update trust information on all recipes in a recipe-list](https://grahamrpugh.com/2021/08/31/autopkg-update-trust-info-recipe-list.html), blog post by Graham Pugh.
 - [JNUC Presentation - 21 October 2021 - Making package uploading and deployment easier with JamfUploader](https://grahamrpugh.com/2021/10/21/jnuc-presentation-jamfuploader-session.html), conference presentation by Anthony Reimer and Graham Pugh.
 - [How do changes to the Jamf Pro API authentication affect JamfUploader and JSSImporter?](https://grahamrpugh.com/2022/02/16/jssimporter-jamf-pro-api-token-auth.html), blog post by Graham Pugh.
 - [JamfPackageUploader 'JCDS-mode' for a new way to upload packages to Jamf Cloud](https://grahamrpugh.com/2022/04/19/jamfuploader-jcds-mode.html), blog post by Graham Pugh.
