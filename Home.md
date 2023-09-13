@@ -45,7 +45,7 @@ The JamfUploader project has been mentioned in various blog posts and presentati
 - [JamfPatchUploader: Manually manage Patch Policies](https://blog.eisenschmiede.com/posts/jamfpatchuploader-manually-manage-patch-policies/), blog post by Marcel Kessler.
 - [Clean up your packages in Jamf Pro automatically with JamfPackageCleaner](https://grahamrpugh.com/2023/04/25/JamfPackageCleaner.html), blog post by Graham Pugh.
 - [Introducing JCDS 2.0 for uploading packages to Jamf Pro Cloud distribution points](https://grahamrpugh.com/2023/08/21/introducing-jcds2.html), blog post by Graham Pugh.
-- [Automated Patch Workflows](https://lazymacadmin.github.io/2023/09/11/automated-jamf-patch-workflow.html), a blog post by Drew Barnes.
+- [Automated Jamf Patch Workflows](https://lazymacadmin.github.io/2023/09/11/automated-jamf-patch-workflow.html), a blog post by Drew Barnes.
 
 
 The following people have contributed significantly to this project:
