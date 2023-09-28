@@ -2,15 +2,18 @@
 
 JamfUploader is a name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) Processors designed to interact with the Jamf Pro APIs. Most of these processors are concerned with uploading things to a Jamf Pro Server. This includes:
 
-Packages
-Categories
-Computer Groups
-Scripts
-Extension Attributes
-Policies (and their icons)
-Patch Policies
-Dock Items
-Accounts
+* Packages
+* Categories
+* Computer Groups
+* Scripts
+* Extension Attributes
+* Policies (and their icons)
+* Patch Policies
+* Dock Items
+* Configuration Profiles
+* Software Restrictions
+* Accounts
+
 There are some additional processors.
 
 This repo contains the sourcecode of the JamfUploader processors. Identical copies of the processors are hosted in the [autopkg/grahampugh-recipes](https://github.com/autopkg/grahampugh-recipes) repo, in the [JamfUploaderProcessors](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfUploaderProcessors) folder).
