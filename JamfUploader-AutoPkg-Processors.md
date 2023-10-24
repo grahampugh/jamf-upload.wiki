@@ -1,18 +1,22 @@
 > Note: these Processors are hosted in the `autopkg/grahampugh-recipes` repo.
 
 Users of AutoPkg can use the following processors to upload items to a Jamf Pro server: 
+* `JamfAccountUploader` 
 * `JamfCategoryUploader`
+* `JamfClassicAPIObjectUploader`
 * `JamfComputerGroupUploader`
 * `JamfComputerProfileUploader`
 * `JamfDockItemUploader` 
 * `JamfExtensionAttributeUploader`
+* `JamfIconUploader` 
 * `JamfMacAppUploader` 
+* `JamfMobileDeviceGroupUploader`
+* `JamfMobileDeviceProfileUploader`
 * `JamfPackageUploader`
 * `JamfPolicyUploader` 
 * `JamfPatchUploader` 
 * `JamfScriptUploader`
 * `JamfSoftwareRestrictionUploader`
-* `JamfAccountUploader` 
 
 These processors will upload categories, (smart- and static-) computer groups, dock items, extension attributes, Mac App Store apps, packages, policies (with icons), Patch policies, scripts, Software Restrictions, and user/group accounts respectively. 
 
@@ -34,6 +38,12 @@ To use these processors, you need to add the `grahampugh-recipes` repo to your A
 
     autopkg repo-add grahampugh-recipes
 
+Or, if you want the bleeding-edge development versions, add the Jamf-upload repo:
+
+    autopkg repo-add grahampugh/jamf-upload
+
+Note that if you add both, the first one in the search hierarchy will win. So typically you'll want to ensure that the jamf-uploa repo is higher up the list.
+
 In a recipe, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
 
     <dict>
@@ -51,7 +61,7 @@ All the processors require these keys to be populated in your AutoPkg preference
 - `API_USERNAME`
 - `API_PASSWORD`
 
-> `JSS_URL` means the URL of your Jamf Pro server in its full form, without a trailing slash, e.g.:
+> `JSS_URL` means the URL of your Jamf Pro server in its full form, **without** a trailing slash, e.g.:
 >
 > - `https://myserver.jamfcloud.com`
 > - `https://jamfpro.myorg.com:8443`
@@ -62,6 +72,14 @@ The easiest way to add these to your AutoPkg preferences is with the `defaults` 
     defaults write ~/Library/Preferences/com.github.autopkg.plist JSS_URL "https://myjamfserver.com"
     defaults write ~/Library/Preferences/com.github.autopkg.plist API_USERNAME AutoPkg
     defaults write ~/Library/Preferences/com.github.autopkg.plist API_PASSWORD AVerySecretThing123
+
+Alternatively, instead of using a user account for API requests, you can use API Clients. In this case you need to supply the following variables instead:
+
+- `JSS_URL`
+- `CLIENT_ID`
+- `CLIENT_SECRET`
+
+Make sure not to supply both types of credential! And please note that API Clients cannot be used to upload packages to Jamf Cloud instances that have not been migrated to JCDS 2.0.
 
 If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
 
@@ -109,13 +127,13 @@ In the AutoPkg prefs file, you can provide an array of dictionaries with the key
 
 Alternatively, you can supply keys directly in the form `SMB_URL`, `SMB_USERNAME`, `SMB_PASSWORD` for the first DP, `SMB2_URL`, `SMB2_USERNAME`, `SMB2_PASSWORD` for the second DP, and so on. Any keys supplied in this form will override the `SMB_SHARES` array entirely. The advantage of using these keys directly is that they can be overridden, supplied directly in recipes, overrides, recipe lists or at the command line.
 
-If you are using both a Cloud Distribution Point and SMB shares, you need to set the key `CLOUD_DP` to `True`. This is not necessary if you are only using a Cloud Distribution Point.
+If you are using **both** a Cloud Distribution Point **and** SMB shares, you need to set the key `CLOUD_DP` to `True`. This is not necessary if you are only using a Cloud Distribution Point.
 
     defaults write ~/Library/Preferences/com.github.autopkg.plist CLOUD_DP -bool True
 
 ### Jamf Account Privileges
 
-It is recommended to give the service account only the permissions it needs to do its work. The service account will need `Create`, `Read`, and `Update` privileges on some or all of the following, depending which processors you use:
+It is recommended to give the service account only the permissions it needs to do its work. The service account will need `Create`, `Read`, and `Update` privileges on some or all of the following, or even more than these, depending which processors you use:
 
 * Jamf Pro Server Objects:
   * Categories
@@ -127,6 +145,7 @@ It is recommended to give the service account only the permissions it needs to d
   * Policies
   * Scripts
   * macOS Configuration Profiles
+  * iOS Configuration Profiles
   * Mac Applications
   * Patch Policies
   * Patch Software Titles (required by `JamfPatchUploader`) 
@@ -134,7 +153,11 @@ It is recommended to give the service account only the permissions it needs to d
 * Jamf Pro Server Settings: 
   * Cloud Distribution Point (only needs "Read")
 
-If you are using the `jcds_mode` flag in conjunction with `JamfPackageUploader`, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require `Read` and `Update` privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page.
+If you are using the `jcds_mode` option in conjunction with `JamfPackageUploader`, and your Jamf instance is configured to use Single Sign-On, your AutoPkg service account will require `Read` and `Update` privileges on SSO settings. `jcds_mode` essentially scrapes the web interface, so your service account needs to be able to make use of your failover log-in page. 
+
+> Please note that `jcds_mode` is not currently functional and will be removed from `JamfPackageUploader`.
+
+If you are using `jcds2_mode` option in conjunction with `JamfPackageUploader`, you need to add `Create` privileges on Jamf Content Distribution Server Files.
 
 If you use the `JamfPackageCleaner` processor, you will need to add `Delete` permissions to Packages.
 
