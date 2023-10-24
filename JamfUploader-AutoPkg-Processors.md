@@ -44,12 +44,20 @@ Or, if you want the bleeding-edge development versions, add the Jamf-upload repo
 
 Note that if you add both, the first one in the search hierarchy will win. So typically you'll want to ensure that the jamf-uploa repo is higher up the list.
 
-In a recipe, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
+In a recipe in `plist` format, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
 
-    <dict>
-        <key>Processor</key>
-        <string>com.github.grahampugh.jamf-upload.processors/JamfPackageUploader</string>
-    </dict>
+```xml
+<dict>
+    <key>Processor</key>
+    <string>com.github.grahampugh.jamf-upload.processors/JamfPackageUploader</string>
+</dict>
+```
+
+In a recipe in `yaml` format, this would look like:
+
+```yaml
+Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
+```
 
 ### Jamf Account Credentials
 
