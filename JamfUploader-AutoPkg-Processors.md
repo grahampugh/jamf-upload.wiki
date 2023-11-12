@@ -262,6 +262,9 @@ For scripts, the following keys are assignable:
 | `script_parameter10` |               | Script parameter 10 title              |
 | `script_parameter11` |               | Script parameter 11 title              |
 | `replace_script`     | False         | Overwrite an existing script if True.  |
+| `skip_script_key_substitution`     | False         | Skip key substitution in processing the script  |
+| `sleep`         | False         | Pause after running this processor for specified seconds. |
+
 
 For extension attributes, the following keys are assignable:
 
