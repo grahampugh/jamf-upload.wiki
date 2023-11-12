@@ -270,6 +270,9 @@ For extension attributes, the following keys are assignable:
 | `ea_name`            |               | Extension Attribute name                |
 | `ea_script_path`     |               | Full path to the script to be uploaded  |
 | `replace_ea`         | False         | Overwrite an existing category if True. |
+| `ea_inventory_display`| False         | Inventory Display value for the EA. |
+| `ea_data_type`         | False         | Data type for the EA. One of String, Integer or Date. |
+| `sleep`         | False         | Pause after running this processor for specified seconds. |
 
 ### Categories in `.jamf` recipes
 
