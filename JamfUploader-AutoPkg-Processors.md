@@ -181,7 +181,7 @@ For people who just want to upload a package, `JamfPackageUploader.py` can be ru
 
     autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
 
-The processor could also be added to an override, or a new `.jamf-upload` recipe could be made, with the `.pkg` recipe as its parent. 
+The processor could also be added to an override, or a new `-pkg-upload.jamf` recipe could be made, with the `.pkg` recipe as its parent. 
 
 > Please do not use the `.jss` suffix for a package-upload-only recipe if you publish it, as that would confuse the recipe with recipes that use JSSImporter. I suggest `.jamf-upload.recipe`.
 
