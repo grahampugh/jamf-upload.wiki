@@ -85,7 +85,9 @@ Package arguments:
     --send-notification     Set to send a notification when the package is installed
     --replace-pkg-metadata  Set to replace the pkg metadata if no package is uploaded
     --replace               Replace existing item
-    --jcds                  Use v3 API for package upload to JCDS 
+    --jcds                  Deprecated. Does nothing.
+    --jcds2                 Use v3 API for package upload to JCDS
+    --aws                   Use aws-cli tools to upload package to an AWS S3 CDP. Requires aws-cli tools to be installed.
 Policy arguments:
     --name <string>         The name
     --template <path>       XML template
