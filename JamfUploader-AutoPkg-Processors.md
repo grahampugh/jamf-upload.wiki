@@ -25,6 +25,7 @@ Each processor is designed to upload one item at a time. Multiple processors can
 In addition, the following processors have other functions:
 
 * `JamfPackageCleaner` - deletes packages matching a defined string.
+* `JamfPatchChecker` - checks for a matching pkg version in a Patch Software Title.
 * `JamfPolicyDeleter` - deletes a named policy.
 * `JamfPolicyLogFlusher` - flushes a named policy.
 * `JamfUploaderSlacker` - sends a notification to Slack
@@ -89,7 +90,11 @@ Alternatively, instead of using a user account for API requests, you can use API
 
 Make sure not to supply both types of credential! And please note that API Clients cannot be used to upload packages to Jamf Cloud instances that have not been migrated to JCDS 2.0.
 
-If you are using Jamf Cloud or other Cloud Distribution Point, you do not need to provide any additional credentials.
+If you are using a Jamf Cloud Distribution Point, you do not need to provide any additional credentials. It is recommended to use `jcds2_mode` unless you are using a Jamf Pro Cloud server that has not yet been migrated to JCDS2.
+
+If you are using an AWS S3 Cloud Distribution Point, it is recommended to use `aws_cdp_mode`. To use this method, you must install and configure the [aws-cli tools](), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
+
+- `S3_BUCKET_NAME`
 
 If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
 
