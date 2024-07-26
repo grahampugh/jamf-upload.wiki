@@ -100,6 +100,8 @@ If you are using an AWS S3 Cloud Distribution Point and are using at least Jamf 
 
 - `S3_BUCKET_NAME`
 
+If you have an Akamai or Rackspace Cloud Distribution Point, the default mode should work so long as you are running at least Jamf Pro v11.5.0. 
+
 ### FileShare Distribution Points
 
 If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
