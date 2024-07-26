@@ -1,4 +1,4 @@
-## Deprecation Notice
+## Removal Notice
 
 The standalone scripts were a proof-of-concept that I built before creating the AutoPkg processors. I've now enabled the use of the AutoPkg processors directly (without recipes) by use of the [jamf-upload.sh](jamf-upload.sh) script. These standalone scripts have now been removed.
 
