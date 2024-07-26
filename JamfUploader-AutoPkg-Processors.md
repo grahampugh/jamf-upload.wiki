@@ -94,7 +94,9 @@ Make sure not to supply both types of credential! And please note that API Clien
 
 If you are using a Jamf Cloud Distribution Point, you do not need to provide any additional credentials. For customers using the Jamf Cloud Distribution Service (JCDS) that are already migrated to JCDS 2.0 (almost all customers should be migrated by now), you do not need to provide any additional options.
 
-However, if you need to upload packages greater than 5.0 GB in size, it is recommended to set `jcds2_mode` to `true`. This can be provided on a recipe-by-recipe basis, at the command line, or by adding to the AutoPkg preferences file.
+However, if you need to upload packages greater than 5.0 GB in size, it is recommended to set `jcds2_mode` to `true`. This can be provided on a recipe-by-recipe basis, at the command line, or by adding to the AutoPkg preferences file. Note that this requires the installation of the python `boto3` module. To do this, run the following command after installing AutoPkg:
+
+    /usr/local/autopkg/python -m pip install boto3
 
 If you are using an AWS S3 Cloud Distribution Point and are using at least Jamf Pro v11.5.0, you can also use the default mode. As an alternative, and for large pacakges, you can set `aws_cdp_mode` to `true`. To use this method, you must install and configure the [aws-cli tools](https://aws.amazon.com/cli/), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
 
