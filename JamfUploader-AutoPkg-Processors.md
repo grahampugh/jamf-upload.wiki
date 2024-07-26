@@ -90,11 +90,17 @@ Alternatively, instead of using a user account for API requests, you can use API
 
 Make sure not to supply both types of credential! And please note that API Clients cannot be used to upload packages to Jamf Cloud instances that have not been migrated to JCDS 2.0.
 
-If you are using a Jamf Cloud Distribution Point, you do not need to provide any additional credentials. It is recommended to use `jcds2_mode` unless you are using a Jamf Pro Cloud server that has not yet been migrated to JCDS2.
+### Cloud Distribution Points
 
-If you are using an AWS S3 Cloud Distribution Point, it is recommended to use `aws_cdp_mode`. To use this method, you must install and configure the [aws-cli tools](), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
+If you are using a Jamf Cloud Distribution Point, you do not need to provide any additional credentials. For customers using the Jamf Cloud Distribution Service (JCDS) that are already migrated to JCDS 2.0 (almost all customers should be migrated by now), you do not need to provide any additional options.
+
+However, if you need to upload packages greater than 5.0 GB in size, it is recommended to set `jcds2_mode` to `true`. This can be provided on a recipe-by-recipe basis, at the command line, or by adding to the AutoPkg preferences file.
+
+If you are using an AWS S3 Cloud Distribution Point and are using at least Jamf Pro v11.5.0, you can also use the default mode. As an alternative, and for large pacakges, you can set `aws_cdp_mode` to `true`. To use this method, you must install and configure the [aws-cli tools](https://aws.amazon.com/cli/), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
 
 - `S3_BUCKET_NAME`
+
+### FileShare Distribution Points
 
 If you are using an SMB Fileshare Distribution Point, you should additionally provide the following keys:
 
@@ -110,7 +116,7 @@ For example:
 
 Note that local folders instead of SMB shares can be specified. Use the `SMB_URL` key but supply a `file` path instead, e.g. `file://path/to/my/repo`. You currently have to supply dummy values for `SMB_USERNAME` and `SMB_PASSWORD` - these will be ignored but are required.
 
-### Advanced Settings for distribution points
+### Advanced Settings for multiple distribution points
 
 If you are using multiple File Share Distribution Points, you have two options for supplying the credentials.
 
