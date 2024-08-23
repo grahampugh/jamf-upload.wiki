@@ -43,7 +43,7 @@ Or, if you want the bleeding-edge development versions, add the Jamf-upload repo
 
     autopkg repo-add grahampugh/jamf-upload
 
-Note that if you add both, the first one in the search hierarchy will win. So typically you'll want to ensure that the jamf-uploa repo is higher up the list.
+Note that if you add both, the first one in the search hierarchy will win. So typically you'll want to ensure that the jamf-upload repo is higher up the list.
 
 In a recipe in `plist` format, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
 
