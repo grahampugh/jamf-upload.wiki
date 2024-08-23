@@ -98,7 +98,7 @@ However, if you need to upload packages greater than 5.0 GB in size, it is recom
 
     /usr/local/autopkg/python -m pip install boto3
 
-If you are using an AWS S3 Cloud Distribution Point and are using at least Jamf Pro v11.5.0, you can also use the default mode. As an alternative, and for large pacakges, you can set `aws_cdp_mode` to `true`. To use this method, you must install and configure the [aws-cli tools](https://aws.amazon.com/cli/), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
+If you are using an AWS S3 Cloud Distribution Point and are using at least Jamf Pro v11.5.0, you can also use the default mode. As an alternative, and for large packages, you can set `aws_cdp_mode` to `true`. To use this method, you must install and configure the [aws-cli tools](https://aws.amazon.com/cli/), supplying your AWS S3 Access Key ID, Secret Access Key and region. Also, supply the bucket name in the following variable:
 
 - `S3_BUCKET_NAME`
 
