@@ -10,35 +10,62 @@ Here are the possible options:
 Usage: 
 ./jamf-upload.sh [object_type] [--help] [arguments]
 Valid object types:
+    account
     category
     group | computergroup
+    groupdelete | computergroupdelete
+    mobiledevicegroup
     profile | computerprofile
+    mobiledeviceprofile
     ea | extensionattribute
+    icon
+    ldap_server
     logflush
     macapp
     patch
     pkg | package
+    pkgdata
+    pkgclean
+    pkgcalc | packagerecalculate
     policy
+    policydelete
+    policyflush
     restriction | softwarerestriction
     script
     slack
     teams
+
 Arguments:
     --prefs <path>          Inherit AutoPkg prefs file provided by the full path to the file
     -v[vvv]                 Set value of verbosity
     --url <JSS_URL>         The Jamf Pro URL
     --user <API_USERNAME>   The API username
     --pass <API_PASSWORD>   The API user's password
+    --clientid <ID>         An API Client ID
+    --clientsecret <string> An API Client Secret
     --recipe-dir <RECIPE_DIR>
+
+Account arguments:
+    --name <string>         The name
+    --type <string>         The account type. Must be 'user' or 'group'.
+    --template <path>       XML template
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
+    --replace               Replace existing item
+
 Category arguments:
     --name <string>         The name
     --priority <int>        The priority
     --replace               Replace existing item
+
 Computer Group arguments:
     --name <string>         The name
     --template <path>       XML template
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
+
+Computer Group Delete arguments:
+    --name <string>         The computer group name
+
 Computer Profile arguments:
     --name <string>         The name
     --template <path>       XML template
@@ -51,22 +78,59 @@ Computer Profile arguments:
     --computergroup <str>   Computer Group to set as target in the profile
     --key X=Y               Substitutable values in the script. Multiple values can be supplied
     --replace               Replace existing item
+    --retain-scope          Retain existing scope when updating an item
+
 Dock Item arguments:
     --name <string>         The name
     --type <string>         Type of Dock Item - either 'App', 'File' or 'Folder'
     --path <string>         Path of Dock Item - e.g. 'file:///Applications/Safari.app/'
     --replace               Replace existing item
+
 Extension Attribute arguments:
     --name <string>         The name
     --script <path>         Full path of the script to be uploaded
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
-Mac App Store App arguments:
+
+Icon arguments:
+    --icon <path>           Full path to an icon file
+    --icon-uri <url>        The icon URI from https://ics.services.jamfcloud.com/icon
+
+LDAP Server arguments:
     --name <string>         The name
     --template <path>       XML template
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
-Package arguments:
+
+Mac App Store App arguments:
     --name <string>         The name
+    --cloned-from           The name of the Mac App Store app from which to clone
+    --template <path>       XML template
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
+    --replace               Replace existing item
+
+Mobile Device Group arguments:
+    --name <string>         The name
+    --template <path>       XML template
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
+    --replace               Replace existing item
+
+Mobile Device Profile arguments:
+    --name <string>         The name
+    --template <path>       XML template
+    --mobileconfig <path>   A mobileconfig file
+    --identifier <string>   Identifier for the profile
+    --category <string>     The category. Must exist.
+    --organization <string> Organisation for the profile
+    --description <string>  Description for the profile
+    --mobiledevicegroup <string>
+                            Mobile Device Group to set as target in the profile
+    --key X=Y               Substitutable values in the script. Multiple values can be supplied
+    --replace               Replace existing item
+
+Package arguments:
+    --name <string>         The package display name
+    --pkg_name <path>       The package filename
     --pkg <path>            Full path to the package to upload
     --priority <int>        The priority
     --category <string>     The category. Must exist.
@@ -84,10 +148,39 @@ Package arguments:
                             Set CPU type requirement for the pkg
     --send-notification     Set to send a notification when the package is installed
     --replace-pkg-metadata  Set to replace the pkg metadata if no package is uploaded
+    --skip-metadata-upload  Set to skip pkg metadata upload
     --replace               Replace existing item
-    --jcds                  Deprecated. Does nothing.
-    --jcds2                 Use v3 API for package upload to JCDS
-    --aws                   Use aws-cli tools to upload package to an AWS S3 CDP. Requires aws-cli tools to be installed.
+    --jcds                  Deprecated, ignored 
+    --jcds2                 Use jcds endpoint for package upload to JCDS 
+    --aws                   Use AWS CDP for package upload. Requires aws-cli to be installed 
+    --api                   Use v1/packages endpoint for package upload to cloud DP
+    --recalculate           Recalculate packages if using --jcds2 or --api modes
+
+Package Clean arguments:
+    --name <string>         The name to match
+    --smb-url <url>         URL of the fileshare distribution point (on premises Jamf Pro only)
+    --smb-user <SMB_USERNAME>
+                            Username with share access
+    --smb_pass <SMB_PASSWORD>
+                            Password of the user
+
+Package Metadata arguments:
+    --name <string>         The package display name
+    --pkg <path>            The package filename
+    --priority <int>        The priority
+    --category <string>     The category. Must exist.
+    --info <string>         Pkg information field
+    --notes <string>        Pkg notes field
+    --reboot_required       Set the 'reboot required' option
+    --os-requirement <string>
+                            Set OS requirement for the pkg
+    --required-processor <string>
+                            Set CPU type requirement for the pkg
+    --send-notification     Set to send a notification when the package is installed
+    --replace               Set to replace the pkg metadata if no package is uploaded
+
+Package Recalculate arguments: None
+
 Policy arguments:
     --name <string>         The name
     --template <path>       XML template
@@ -95,11 +188,15 @@ Policy arguments:
     --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
     --replace-icon          Set to replace the existing icon if it has the same name
+    --retain-scope          Retain existing scope when updating an item
+
 Policy Delete arguments:
     --name <string>         The policy name
+
 Policy Log Flush arguments:
     --name <string>         The policy name
     --interval              The log flush interval
+
 Patch Policy arguments:
     --name <string>         The patch policy name
     --pkg <path>            Name of the package to uplaod
@@ -107,14 +204,17 @@ Patch Policy arguments:
     --title <string>        The patch software title
     --template <path>       XML template
     --policy <string>       Name of an existing policy containing the desired icon for the patch policy
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
+
 Script arguments:
     --name <string>         The name
     --script <path>         Full path of the script to be uploaded
     --key X=Y               Substitutable values in the script. Multiple values can be supplied
-    --script_parameter[4-11]
+    --parameter[4-11]
                             Script parameter labels 
     --replace               Replace existing item
+
 Software Restriction arguments
     --name <string>         The name
     --template <path>       XML template
@@ -125,7 +225,9 @@ Software Restriction arguments
     --send-notification     Send a notification when the restriction is invoked if True
     --kill-process          Kill the process when the restriction is invoked if True
     --delete-executable     Delete the executable when the restriction is invoked if True
+    --key X=Y               Substitutable values in the template. Multiple values can be supplied
     --replace               Replace existing item
+
 Slack arguments:
     --name <string>         The name
     --policy-category <string>
@@ -137,9 +239,10 @@ Slack arguments:
     --policy-uploaded       Pretends that a policy was uploaded (sets a value to jamfpolicyuploader_summary_result)
     --slack-url <url>       The slack_webhook_url
     --slack-user <string>   The Slack user to display
-    --icon <url>        The Slack icon URL
+    --icon <url>            The Slack icon URL
     --channel <string>      The Slack channel to post to
     --emoji <string>        the Slack icon emoji
+
 Teams arguments:
     --name <string>         The name
     --policy-category <string>
@@ -153,7 +256,7 @@ Teams arguments:
     --policy-uploaded       Pretends that a policy was uploaded (sets a value to jamfpolicyuploader_summary_result)
     --teams-url <url>       The teams_webhook_url
     --teams-user <string>   The Teams user to display
-    --icon <url>        The Slack icon URL
+    --icon <url>            The Teams icon URL
 ```
 
 ## Examples:
