@@ -10,9 +10,7 @@ If you haven't done so already, you'll need to create a service account with whi
 
 It is recommended to use the Keychain to store your API credentials, as this provides the most secure method of authenticating to the API, and also provides the means to store the credentials of multiple Jamf Pro instances without having to supply the credentials each time you switch instances.
 
-To import credentials into your Keychain, run the script in this repo named `set-credentials.sh`. This will ask you to enter the Jamf Pro URL (you can omit `https://`, but please include `.jamfcloud.com` or whatever your domain is, including any port and subdomain if you use these). Then it will ask you for the account name and password, store them in the keychain, and verify that they can connect to the Jamf Pro instance.
-
-Please note that this method only supports Jamf Pro accounts at present. API Client support is coming soon!
+To import credentials into your Keychain, run the script in this repo named `set-credentials.sh`. This will ask you to enter the Jamf Pro URL (you can omit `https://`, but please include `.jamfcloud.com` or whatever your domain is, including any port and subdomain if you use these). Then it will ask you for the account name and password (or Client ID and Client Secret - it doesn't care which), store them in the keychain, and verify that they can connect to the Jamf Pro instance.
 
 You still need to provide the URL in your AutoPkg workflow, either in the preferences or via command line, as described below.
 
