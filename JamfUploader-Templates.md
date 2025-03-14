@@ -1,10 +1,13 @@
 The following processors rely on XML template files in addition to any required variables:
 
-* JamfComputerGroupUploader
-* JamfPolicyUploader
-* JamfPatchUploader
-* JamfComputerProfileUploader
-* JamfMacAppUploader
+* `JamfComputerGroupUploader`
+* `JamfPolicyUploader`
+* `JamfPatchUploader`
+* `JamfComputerProfileUploader`
+* `JamfMacAppUploader`
+* `JamfMobileDeviceAppUploader`
+* `JamfMobileDeviceProfileUploader`
+* `JamfObjectUploader` (XML or JSON depending on object type)
 
 An easy way to create a new template is to create an object in the Jamf Pro GUI, and then download it using the API.
 
@@ -12,7 +15,13 @@ An easy way to create a new template is to create an object in the Jamf Pro GUI,
 
 The easiest way to download a Policy or Smart Group is using [ExportJamfXML.html](https://gabrielsroka.github.io/ExportJamfXML.html) by Gabriel Sroka. This is a web browser extension that allows you to download the XML directly from the GUI page of the object you want.
 
-Other ways to download an API object are using [Postman](https://www.postman.com) or the command line. You'll need to do this for API object types other than Smart Groups and Policies. To download an object, you first need to generate a Bearer Token (requires Jamf Pro 10.35 or above). Use the following command to obtain a Bearer Token. You can use the same account username and password that you are using with JamfUploader.
+You can also download the XML or JSON object using `JamfObjectReader`. This is most easily done using `jamf-upload.sh`. For example, the following command will download the XML for the policy named "Firefox" and save it in the `/Users/Shared` folder:
+
+```
+./jamf-upload.sh read --url https://my.jamfcloud.com --type policy --name "Firefox" --output /Users/Shared
+```
+
+Other ways to download an API object are using [Postman](https://www.postman.com) or the command line. To download an object, you first need to generate a Bearer Token (requires Jamf Pro 10.35 or above). Use the following command to obtain a Bearer Token. You can use the same account username and password that you are using with JamfUploader.
 
 ```bash
 curl --request POST --user username:password --silent https://server.name.here/api/v1/auth/token | plutil -extract token raw –
