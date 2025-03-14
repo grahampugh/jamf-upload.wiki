@@ -62,33 +62,7 @@ Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
 
 ### Jamf Account Credentials
 
-If you haven't done so already, you'll need to create a service account with which the processors can interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in Management Settings > Jamf Pro User Accounts and Groups. 
-
-All the processors require these keys to be populated in your AutoPkg preferences, `Input` variables, or by command line keys: 
-
-- `JSS_URL`
-- `API_USERNAME`
-- `API_PASSWORD`
-
-> `JSS_URL` means the URL of your Jamf Pro server in its full form, **without** a trailing slash, e.g.:
->
-> - `https://myserver.jamfcloud.com`
-> - `https://jamfpro.myorg.com:8443`
-> - `https://jamfpro.myorg.com/instance`
-
-The easiest way to add these to your AutoPkg preferences is with the `defaults` command. For example:
-
-    defaults write ~/Library/Preferences/com.github.autopkg.plist JSS_URL "https://myjamfserver.com"
-    defaults write ~/Library/Preferences/com.github.autopkg.plist API_USERNAME AutoPkg
-    defaults write ~/Library/Preferences/com.github.autopkg.plist API_PASSWORD AVerySecretThing123
-
-Alternatively, instead of using a user account for API requests, you can use API Clients. In this case you need to supply the following variables instead:
-
-- `JSS_URL`
-- `CLIENT_ID`
-- `CLIENT_SECRET`
-
-Make sure not to supply both types of credential! And please note that API Clients cannot be used to upload packages to Jamf Cloud instances that have not been migrated to JCDS 2.0.
+See the [Credentials](../Credentials.md) page.
 
 ### Cloud Distribution Points
 
