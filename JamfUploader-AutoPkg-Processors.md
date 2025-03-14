@@ -62,7 +62,7 @@ Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
 
 ### Jamf Account Credentials
 
-See the [Credentials](../Credentials.md) page.
+See the [Credentials](https://github.com/grahampugh/jamf-upload/wiki/Credentials) page.
 
 ### Cloud Distribution Points
 
