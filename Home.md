@@ -56,7 +56,7 @@ For more details, please consult the [JamfUploader AutoPkg Processors wiki page]
 
 The `jamf-upload.sh` script provides a way of utilising the framework provided by the `JamfUploader` processors, without writing recipes. This is most useful for simple, one-off tasks such as uploading a script or package, or deleting an object. It is designed to be run using command line flags, which means it can be called as part of wrapper scripts that may perform repetitive identifiable tasks, reducing the need for writing bespoke API scripts or commands, or using tools like Postman.
 
-Please go to [jamf-upload.sh](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
+For more information and usage instrictions, please go to the [jamf-upload.sh wiki page](https://github.com/grahampugh/jamf-upload/wiki/jamf-upload.sh).
 
 ---
 
