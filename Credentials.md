@@ -57,6 +57,8 @@ To add these to your AutoPkg preferences, run the following commands:
 Alternatively, you can provide the credentials as part of your `autopkg` command with the following flag:
 
     autopkg run SomeRecipe.jamf --key JSS_URL="https://my.jamfcloud.com" --key CLIENT_ID=SomeVeryLongStringThatRepresentsThisClientID --key CLIENT_SECRET=SomeVeryLongStringThatRepresentsThisClientIDsSecret
+
+> Note: `JamfUploader` determines whether the credential supplied is an account name or an API Client ID by checking if it is in the form of a version 4 UUID. So do not use version 4 UUIDs as account names for your API credentials!
  
 ## Additional credentials for uploading packages to FileShare Distribution Points
 
