@@ -1,36 +1,3 @@
-> Note: these Processors are hosted in the `autopkg/grahampugh-recipes` repo.
-
-Users of AutoPkg can use the following processors to upload items to a Jamf Pro server: 
-* `JamfAccountUploader` 
-* `JamfCategoryUploader`
-* `JamfClassicAPIObjectUploader`
-* `JamfComputerGroupUploader`
-* `JamfComputerProfileUploader`
-* `JamfDockItemUploader` 
-* `JamfExtensionAttributeUploader`
-* `JamfIconUploader` 
-* `JamfMacAppUploader` 
-* `JamfMobileDeviceGroupUploader`
-* `JamfMobileDeviceProfileUploader`
-* `JamfPackageUploader`
-* `JamfPolicyUploader` 
-* `JamfPatchUploader` 
-* `JamfScriptUploader`
-* `JamfSoftwareRestrictionUploader`
-
-These processors will upload categories, (smart- and static-) computer groups, dock items, extension attributes, Mac App Store apps, packages, policies (with icons), Patch policies, scripts, Software Restrictions, and user/group accounts respectively. 
-
-Each processor is designed to upload one item at a time. Multiple processors can be added to a single AutoPkg recipe.
-
-In addition, the following processors have other functions:
-
-* `JamfPackageCleaner` - deletes packages matching a defined string.
-* `JamfPatchChecker` - checks for a matching pkg version in a Patch Software Title.
-* `JamfPolicyDeleter` - deletes a named policy.
-* `JamfPolicyLogFlusher` - flushes a named policy.
-* `JamfUploaderSlacker` - sends a notification to Slack
-* `JamfUploaderTeamsNotifier` - sends a notification to Microsoft Teams
-
 **For an introduction into JamfUploader, watch the 2021 JNUC presentation [Making package uploading and deployment easier with JamfUploader](https://www.youtube.com/watch?v=srz4U9RHliQ)** by Graham Pugh and Anthony Reimer.
 
 ## Using the processors
