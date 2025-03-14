@@ -16,6 +16,8 @@ Please note that this method only supports Jamf Pro accounts at present. API Cli
 
 You still need to provide the URL in your AutoPkg workflow, either in the preferences or via command line, as described below.
 
+> Note for users of the [Multitenant-Jamf-Tools](https://github.com/grahampugh/multitenant-jamf-tools) - the `set-credentials.sh` script in the Multitenant-Jamf-Tools is compatible with this Keychain feature, so you can use either script.
+
 ## Required variables
 
 The following variable is used to identify the Jamf Pro URL:
