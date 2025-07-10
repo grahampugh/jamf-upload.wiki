@@ -84,7 +84,6 @@ The JamfUploader project has been mentioned in various blog posts and presentati
 - [Introducing JCDS 2.0 for uploading packages to Jamf Pro Cloud distribution points](https://grahamrpugh.com/2023/08/21/introducing-jcds2.html), blog post by Graham Pugh.
 - [Automated Jamf Patch Workflows](https://lazymacadmin.github.io/2023/09/11/automated-jamf-patch-workflow.html), a blog post by Drew Barnes.
 - [Using AutoPKG with GitHub Actions](https://github.com/bolaussen/fastly-autopkg), resources related to a JNUC presentation by Betsy Olaussen.
-- [JamfScopeAdjuster – Fine-tune your automated deployments and say bye bye to scope creep!](https://soundmacguy.wordpress.com/2025/03/05/jamfscopeadjuster-fine-tune-your-automated-deployments-and-say-bye-bye-to-scope-creep/)
 
 ---
 
