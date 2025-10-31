@@ -104,7 +104,8 @@ It is recommended to give the service account only the permissions it needs to d
   * Computer Extension Attributes
   * Smart Computer Groups
   * Static Computer Groups
-  * File Share Distribution Points (only needs "Read")
+  * File Share Distribution Points (if using a File Share Distribution Point - only needs "Read")
+  * Jamf Content Distribution Server Files (if using JCDS)
   * Packages
   * Policies
   * Scripts
