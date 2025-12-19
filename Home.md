@@ -10,7 +10,7 @@ Here's a current list of processors and their basic functions:
 |--------|--------|--------|
 | `JamfAccountUploader` | Accounts | Create/Update |
 | `JamfAPIRoleUploader` | API Roles | Create/Update |
-| `JamfApiClientUploader` | API Clients | Create/Update |
+| `JamfAPIClientUploader` | API Clients | Create/Update |
 | `JamfCategoryUploader` | Categories | Create/Update |
 | `JamfComputerProfileUploader` | Computer Configuration Profiles | Create/Update |
 | `JamfComputerGroupUploader` | Computer Groups (Smart and Static) | Create/Update |
