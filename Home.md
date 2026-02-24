@@ -6,41 +6,50 @@ These may be added to [AutoPkg](https://github.com/autopkg/autopkg) recipes in s
 
 Here's a current list of processors and their basic functions:
 
-| Processor | Object type | Action |
-|--------|--------|--------|
-| `JamfAccountUploader` | Accounts | Create/Update |
-| `JamfAPIRoleUploader` | API Roles | Create/Update |
-| `JamfAPIClientUploader` | API Clients | Create/Update |
-| `JamfCategoryUploader` | Categories | Create/Update |
-| `JamfComputerProfileUploader` | Computer Configuration Profiles | Create/Update |
-| `JamfComputerGroupUploader` | Computer Groups (Smart and Static) | Create/Update |
-| `JamfDockItemUploader` | Dock Items | Create/Update |
-| `JamfExtensionAttributeUploader` | Extension Attributes | Create/Update |
-| `JamfExtensionAttributePopupChoiceAdjuster` | Extension Attributes | Add/remove choices from a pop-up-style EA |
-| `JamfIconUploader` | Icons | Upload/Replace |
-| `JamfMacAppUploader` | Mac Applications (VPP apps) | Update/Clone |
-| `JamfMobileDeviceAppUploader` | Mobile Device Applications (VPP apps) | Update/Clone |
-| `JamfMobileDeviceProfileUploader` | Mobile Device Configuration Profiles | Create/Update |
-| `JamfObjectUploader` | Many API object types | Create/Update |
-| `JamfObjectDeleter` | Many API object types | Delete |
-| `JamfObjectReader` | Many API object types | Download the API object (XML or JSON). Profiles, Scripts and Script-Based Extension Attributes are also downloaded. Optionally, all objects of a specified type can be downloaded, or a list of all objects can be created. |
-| `JamfPackageUploader` | Packages | Upload/Replace and Create/Update metadata |
-| `JamfPkgMetadataUploader` | Packages | Create/Update metadata without uploading a package |
-| `JamfPackageCleaner` | Packages | Delete old packages |
-| `JamfPatchChecker` | Patch Titles | Checks Patch Software Titles | 
-| `JamfPatchUploader` | Patch Policies | Create/Update | 
-| `JamfPolicyUploader` | Policies | Create/Update |
-| `JamfPolicyLogFlusher` | Policies | Flushes policy logs |
-| `JamfScopeAdjuster` | Any scopeable object type | Adjusts the scope of an XML object |
-| `JamfScriptUploader` | Scripts | Create/Update |
-| `JamfSoftwareRestrictionUploader` | Restricted Software | Create/Update |
+| Processor | Object type | API type | Action |
+|--------|--------|--------|--------|
+| `JamfAccountUploader` | Accounts | Classic | Create/Update |
+| `JamfAPIRoleUploader` | API Roles | Pro | Create/Update |
+| `JamfAPIClientUploader` | API Clients | Pro | Create/Update |
+| `JamfCategoryUploader` | Categories | Pro | Create/Update |
+| `JamfComputerProfileUploader` | Computer Configuration Profiles | Classic | Create/Update |
+| `JamfComputerGroupUploader` | Computer Groups (Smart and Static) | Classic | Create/Update |
+| `JamfComputerGroupDeleter` | Computer Groups (Smart and Static) | Classic | Delete |
+| `JamfComputerPreStageUploader` | Computer PreStage Enrollments | Pro | Create/Update |
+| `JamfComputerStaticGroupUploader` | Static Computer Groups | Pro | Create/Update |
+| `JamfDockItemUploader` | Dock Items | Pro | Create/Update |
+| `JamfExtensionAttributeUploader` | Extension Attributes | Pro | Create/Update |
+| `JamfExtensionAttributePopupChoiceAdjuster` | Extension Attributes | Pro | Add/remove choices from a pop-up-style EA |
+| `JamfIconUploader` | Icons | Pro | Upload/Replace |
+| `JamfMacAppUploader` | Mac Applications (VPP apps) | Classic | Update/Clone |
+| `JamfMobileDeviceAppUploader` | Mobile Device Applications (VPP apps) | Classic | Update/Clone |
+| `JamfMobileDeviceProfileUploader` | Mobile Device Configuration Profiles | Classic | Create/Update |
+| `JamfMSUPlanUploader` | Managed Software Update Plans | Pro | Create |
+| `JamfObjectUploader` | Many API object types | Classic, Pro, Platform | Create/Update |
+| `JamfObjectDeleter` | Many API object types | Classic, Pro, Platform | Delete |
+| `JamfObjectReader` | Many API object types | Classic, Pro, Platform | Download the API object (XML or JSON). Profiles, Scripts and Script-Based Extension Attributes are also downloaded. Optionally, all objects of a specified type can be downloaded, or a list of all objects can be created. |
+| `JamfObjectStateChanger` | Policies, Computer Extension Attributes, App Installers | Classic, Pro | Update |
+| `JamfPackageUploader` | Packages | Pro | Upload/Replace and Create/Update metadata |
+| `JamfPkgMetadataUploader` | Packages | Pro | Create/Update metadata without uploading a package |
+| `JamfPackageCleaner` | Packages | Pro | Delete old packages |
+| `JamfPatchChecker` | Patch Titles | Classic | Checks Patch Software Titles | 
+| `JamfPatchUploader` | Patch Policies | Classic | Create/Update | 
+| `JamfPolicyUploader` | Policies | Classic | Create/Update |
+| `JamfPolicyLogFlusher` | Policies | Classic | Flushes policy logs |
+| `JamfScopeAdjuster` | Any scopeable object type | - | Adjusts the scope of an XML object |
+| `JamfScriptUploader` | Scripts | Pro | Create/Update |
+| `JamfSoftwareRestrictionUploader` | Restricted Software | Classic | Create/Update |
+| `JamfUnusedPackageCleaner` | Packages | Pro | Delete unused packages |
 
-Additionally, there are two processors used for sending notifications, which are typically used as post-processors:
+Additionally, there are some processors used for associated tasks:
 
 | Processor | Action |
 |--------|--------|
+| `AppStoreInfoProvider` | Get information about App Store apps |
+| `ConvertGroupXMLtoJSON` | Convert an XML-based smart group template to JSON for use with the Jamf Pro API |
+| `JamfUploaderJiraIssueCreator` | Create a Jira Issue for certain operations |
 | `JamfUploaderSlacker` | Send notifications to a Slack channel for certain operations |
-| `JamfUploaderSlackerTeamsNotifier` | Send notifications to a Microsoft Teams channel for certain operations |
+| `JamfUploaderTeamsNotifier` | Send notifications to a Microsoft Teams channel for certain operations |
 
 ## Note
 
