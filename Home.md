@@ -1,6 +1,6 @@
 # JamfUploader
 
-JamfUploader is a name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) Processors designed to interact with the Jamf Pro APIs. Most (but not all) of these processors are concerned with uploading things to a Jamf Pro Server.
+JamfUploader is a name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) Processors designed to interact with Jamf Pro. Most (but not all) of these processors are concerned with uploading things to a Jamf Pro Server. The Jamf Pro, Classic, and Platform APIs are supported.
 
 These may be added to [AutoPkg](https://github.com/autopkg/autopkg) recipes in sequence, to perform simple or complex workflows involving the Jamf Pro API.
 
@@ -25,9 +25,9 @@ Here's a current list of processors and their basic functions:
 | `JamfMobileDeviceAppUploader` | Mobile Device Applications (VPP apps) | Classic | Update/Clone |
 | `JamfMobileDeviceProfileUploader` | Mobile Device Configuration Profiles | Classic | Create/Update |
 | `JamfMSUPlanUploader` | Managed Software Update Plans | Pro | Create |
-| `JamfObjectUploader` | Many API object types | Classic, Pro, Platform | Create/Update |
-| `JamfObjectDeleter` | Many API object types | Classic, Pro, Platform | Delete |
-| `JamfObjectReader` | Many API object types | Classic, Pro, Platform | Download the API object (XML or JSON). Profiles, Scripts and Script-Based Extension Attributes are also downloaded. Optionally, all objects of a specified type can be downloaded, or a list of all objects can be created. |
+| `JamfObjectUploader` | Many API object types | Classic, Pro | Create/Update |
+| `JamfObjectDeleter` | Many API object types | Classic, Pro | Delete |
+| `JamfObjectReader` | Many API object types | Classic, Pro | Download the API object (XML or JSON). Profiles, Scripts and Script-Based Extension Attributes are also downloaded. Optionally, all objects of a specified type can be downloaded, or a list of all objects can be created. |
 | `JamfObjectStateChanger` | Policies, Computer Extension Attributes, App Installers | Classic, Pro | Update |
 | `JamfPackageUploader` | Packages | Pro | Upload/Replace and Create/Update metadata |
 | `JamfPkgMetadataUploader` | Packages | Pro | Create/Update metadata without uploading a package |
@@ -40,6 +40,8 @@ Here's a current list of processors and their basic functions:
 | `JamfScriptUploader` | Scripts | Pro | Create/Update |
 | `JamfSoftwareRestrictionUploader` | Restricted Software | Classic | Create/Update |
 | `JamfUnusedPackageCleaner` | Packages | Pro | Delete unused packages |
+
+Note that although the Pro and Classic APIs are listed here, the Jamf Platform API can be used to interact with Pro and Classic endpoints.
 
 Additionally, there are some processors used for associated tasks:
 
@@ -114,22 +116,14 @@ The following people have contributed especially significantly to this project:
 
 Many other people have also made contributions to this project, be that via GitHub PRs, Issues, or feedback in the MacAdmins Slack. Thank you all!
 
-
-
-
 ---
 
 ## Additional Resources
 
-### Jamf API Tool
+### JamfCLIRunner
 
-Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
+[JamfCLIRunner](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfCLI-Runner) is a sister processor to JamfUploader. `JamfCLIRunner` uses the [jamf-cli](https://github.com/Jamf-Concepts/jamf-cli) tool as the API engine. This allows AutoPkg recipes to be constructed not only for Jamf Pro/Classic API endpoints, but also for Jamf Platform, Protect, and School API endpoints.
 
-### Standalone upload scripts
+### Jamf-API-Tool
 
-Please go to [Standalone Scripts](https://github.com/grahampugh/jamf-upload/wiki/Standalone-Scripts).
-
-The standalone scripts require a python 3 installation.
-
-**Note: the standalone `jamf_X_uploader.py` scripts are no longer maintained.**  
-Please see instructions for using the AutoPkg processors as standalone scripts by using the `jamf-upload.sh` wrapper script, below. This will give equivalent functionality to the standalone scripts, without me having to maintain the standalone scripts in addition to the AutoPkg processors.
+The Jamf-API-Tool uses the Jamf Pro/Classic API endpoints to perform discovery tasks, such as finding unused packages. Please go to [Jamf API Tool](https://github.com/grahampugh/jamf-upload/wiki/Jamf-API-Tool)
