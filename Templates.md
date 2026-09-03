@@ -21,34 +21,29 @@ You can also download the XML or JSON object using `JamfObjectReader`. This is m
 ./jamf-upload.sh read --url https://my.jamfcloud.com --type policy --name "Firefox" --output /Users/Shared
 ```
 
-Other ways to download an API object are using [Postman](https://www.postman.com) or the command line. To download an object, you first need to generate a Bearer Token (requires Jamf Pro 10.35 or above). Use the following command to obtain a Bearer Token. You can use the same account username and password that you are using with JamfUploader.
+Another good way to download an API object is using [jamf-cli](https://github.com/Jamf-Concepts/jamf-cli). This works using a command such as:
 
 ```bash
-curl --request POST --user username:password --silent https://server.name.here/api/v1/auth/token | plutil -extract token raw –
-```
-  _(Source: [Der Flounder](https://derflounder.wordpress.com/category/jamf-pro-classic-api/))_
+# get the ID of an object by listing them all
+jamf-cli pro <endpoint> list
 
-Once you have the token, you can obtain an API item with the following command. You will need to substitute your Jamf Pro URL, the `BEARER_TOKEN`, the `API_OBJECT_TYPE` and supply the `ID` of the item you want to download:
-
-```bash
-curl --request GET --silent --header "authorization: Bearer BEARER_TOKEN" --header 'Accept: application/xml' https://server.name.here/JSSResource/API_OBJECT_TYPE/id/SOME_ID" --output "/path/to/APIFile.xml"
+# download the template in the appropriate format (XML for classic endpoints, JSON for Pro/Platform endpoints)
+jamf-cli pro  get 64 --output xml --out-file /path/to/file.xml
 ```
 
-The appropriate object types are as follows:
+Note that jamf-cli prettifies the XML that you download - no need to use `xmllint` to reformat it.
 
-| Processor                   | API_OBJECT_TYPE          |
-|:----------------------------|:-------------------------|
-| JamfComputerGroupUploader   | computergroups           |
-| JamfPolicyUploader          | policies                 |
-| JamfPatchUploader           | patchpolicies            |
-| JamfComputerProfileUploader | osxconfigurationprofiles |
-| JamfMacAppUploader          | macapplications          |
+The appropriate commands for obtaining the correct template for some example endpoints are as follows:
 
-Example:
+| Processor                   | jamf-cli endpoint name        | appropriate output format  |
+|:----------------------------|:------------------------------|:---------------------------|
+| JamfComputerGroupUploader   | classic-computer-groups       | xml                        |
+| JamfPolicyUploader          | classic-policies              | xml                        |
+| JamfPatchUploader           | classic-patch-policies        | xml                        |
+| JamfComputerProfileUploader | classic-macos-config-profiles | xml                        |
+| JamfMacAppUploader          | classic-mac-apps              | xml                        |
 
-```bash
-curl --request GET --header "authorization: Bearer PASTEDTOKENHERE" --header 'Accept: application/xml' https://server.name.here/JSSResource/policies/id/133 | xmllint - > "~/Downloads/Policy133APIFile.xml"
-```
+Run `jamf-cli pro --help` for a complete list of endpoints. For anything `classic`, output as`xml`. For everything else, output as `json`.
 
 ## How to convert a downloaded API object file into a template
 
@@ -57,12 +52,6 @@ Converting a downloaded API object file into a template involves three stages:
 * Remove all `id` keys
 * Remove unnecessary sections
 * Replace unique names with variables
-
-Editing the XML is a lot easier if you use `xmllint` to format it. Use the following command to do this:
-
-```bash
-xmllint --format "/path/to/APIFile.xml" > "/path/to/FormattedAPIFile.xml"
-```
 
 [Click here](https://gist.github.com/grahampugh/dec74b7f7608b09e3206773e083047eb) for an example downloaded Policy XML file.
 
@@ -200,7 +189,7 @@ And maintenance (if you want a recon after the policy runs):
 
 ### Replace unique names with variables
 
-Of course, to become a template, we need to remove the values specific to the item we downloaded and replace them with variables. In AutoPkg, variables are wrapped with percent signs, for example `%POLICY_NAME%`. So, to replace our unique policy name and category with variables:
+Of course, to become a template, we need to remove the values specific to the item we downloaded and replace them with variables. In AutoPkg, variables are wrapped with percent signs, for example `%policy_name%`. So, to replace our unique policy name and category with variables:
 
 Before:
 ```xml
@@ -217,7 +206,7 @@ Before:
 After:
 ```xml
   <general>
-    <name>%POLICY_NAME%</name>
+    <name>%policy_name%</name>
     <enabled>true</enabled>
     <frequency>Ongoing</frequency>
     <category>
