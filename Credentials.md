@@ -19,15 +19,13 @@ To import credentials into your Keychain for the Jamf Pro API, run the script in
 
 You still need to provide the URL in your AutoPkg workflow, either in the preferences or via command line, as described below.
 
-### Jamf Platform API
-
-To import credentials into your Keychain for the Jamf Platform API, run the script in this repo named `set-platform-credentials.sh`. This will ask you to enter the AWS region, Tenant ID, Client ID, and Client Secret, store them in the keychain, and verify that they can connect to the Jamf Pro instance.
-
-You still need to provide the region, Tenant ID and Client ID in your AutoPkg workflow, either in the preferences or via command line, as described below.
+> Note: the Keychain can only be used to store Jamf Pro API credentials. To use the Jamf Platform API, store your credentials in a `jamf-cli` profile as described below.
 
 ### jamf-cli Profile
 
 Alternatively, if you have installed [jamf-cli](https://github.com/Jamf-Concepts/jamf-cli), you can provide a `jamf-cli` profile name from which the required authentication credentials are obtained. This can either be credentials for Jamf Platform or for oauth2 (Jamf Pro API) - the correct method will be determined from the profile details obtained.
+
+This is the recommended way to use the Jamf Platform API with JamfUploader. To create a `jamf-cli` profile for the Jamf Platform API, run the script in this repo named `set-jamf-cli-platform-profile.sh`, which will prompt you for the region, Tenant ID (or Environment ID), Client ID, and Client Secret, and store them in a `jamf-cli` profile.
 
 ### Multitenant Jamf Tools users
 
@@ -109,9 +107,7 @@ Alternatively, you can provide the credentials as part of your `autopkg` command
 
     autopkg run SomeRecipe.jamf --key PLATFORM_API_REGION=eu --key PLATFORM_API_TENANT_ID=EnterYourTenantIDHere --key CLIENT_ID=SomeVeryLongStringThatRepresentsThisClientID --key CLIENT_SECRET=SomeVeryLongStringThatRepresentsThisClientIDsSecret
 
-If the credentials have already been added to the Keychain, you can omit the Client Secret, as it will be obtained from the Keychain:
-
-    autopkg run SomeRecipe.jamf --key PLATFORM_API_REGION=eu --key PLATFORM_API_TENANT_ID=EnterYourTenantIDHere --key CLIENT_ID=SomeVeryLongStringThatRepresentsThisClientID
+Alternatively, and preferably, store these credentials in a `jamf-cli` profile and supply the profile name, as described below.
 
 ### jamf-cli Profile
 

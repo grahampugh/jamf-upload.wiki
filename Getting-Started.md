@@ -17,13 +17,17 @@ Here's a current list of processors and their basic functions:
 | `JamfComputerGroupDeleter` | Computer Groups (Smart and Static) | Classic | Delete |
 | `JamfComputerPreStageUploader` | Computer PreStage Enrollments | Pro | Create/Update |
 | `JamfComputerStaticGroupUploader` | Static Computer Groups | Pro | Create/Update |
+| `JamfDirectoryServiceGroupEncoder` | Directory Service Groups | Pro | Resolve/encode a Directory Service group name for use in smart group criteria |
 | `JamfDockItemUploader` | Dock Items | Pro | Create/Update |
 | `JamfExtensionAttributeUploader` | Extension Attributes | Pro | Create/Update |
 | `JamfExtensionAttributePopupChoiceAdjuster` | Extension Attributes | Pro | Add/remove choices from a pop-up-style EA |
 | `JamfIconUploader` | Icons | Pro | Upload/Replace |
 | `JamfMacAppUploader` | Mac Applications (VPP apps) | Classic | Update/Clone |
 | `JamfMobileDeviceAppUploader` | Mobile Device Applications (VPP apps) | Classic | Update/Clone |
+| `JamfMobileDeviceExtensionAttributeUploader` | Mobile Device Extension Attributes | Pro | Create/Update |
+| `JamfMobileDeviceGroupUploader` | Mobile Device Groups (Smart and Static) | Classic | Create/Update |
 | `JamfMobileDeviceProfileUploader` | Mobile Device Configuration Profiles | Classic | Create/Update |
+| `JamfMobileDeviceStaticGroupUploader` | Static Mobile Device Groups | Pro | Create/Update |
 | `JamfMSUPlanUploader` | Managed Software Update Plans | Pro | Create |
 | `JamfObjectUploader` | Many API object types | Classic, Pro | Create/Update |
 | `JamfObjectDeleter` | Many API object types | Classic, Pro | Delete |
@@ -32,10 +36,13 @@ Here's a current list of processors and their basic functions:
 | `JamfPackageUploader` | Packages | Pro | Upload/Replace and Create/Update metadata |
 | `JamfPkgMetadataUploader` | Packages | Pro | Create/Update metadata without uploading a package |
 | `JamfPackageCleaner` | Packages | Pro | Delete old packages |
+| `JamfPackageRecalculator` | Packages | Pro | Recalculate package checksums |
 | `JamfPatchChecker` | Patch Titles | Classic | Checks Patch Software Titles | 
 | `JamfPatchUploader` | Patch Policies | Classic | Create/Update | 
 | `JamfPolicyUploader` | Policies | Classic | Create/Update |
+| `JamfPolicyDeleter` | Policies | Classic | Delete |
 | `JamfPolicyLogFlusher` | Policies | Classic | Flushes policy logs |
+| `JamfSchemaLister` | API endpoints | Pro, Classic | List available API object types |
 | `JamfScopeAdjuster` | Any scopeable object type | - | Adjusts the scope of an XML object |
 | `JamfScriptUploader` | Scripts | Pro | Create/Update |
 | `JamfSoftwareRestrictionUploader` | Restricted Software | Classic | Create/Update |
