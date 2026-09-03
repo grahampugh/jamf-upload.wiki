@@ -28,7 +28,7 @@ Another good way to download an API object is using [jamf-cli](https://github.co
 jamf-cli pro <endpoint> list
 
 # download the template in the appropriate format (XML for classic endpoints, JSON for Pro/Platform endpoints)
-jamf-cli pro  get 64 --output xml --out-file /path/to/file.xml
+jamf-cli pro <endpoint> get <id> --output xml --out-file /path/to/file.xml
 ```
 
 Note that jamf-cli prettifies the XML that you download - no need to use `xmllint` to reformat it.
