@@ -50,9 +50,8 @@
 
 **[[Templates]]**
 
-**[[Example Workflows]]**
-
 **[[Tips, Tricks, FAQs]]**
+* [[Example Workflows]]
 * [[JamfRecipeMaker]]
 
 **[[jamf-upload.sh]]**
