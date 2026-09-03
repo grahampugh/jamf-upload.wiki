@@ -1,4 +1,4 @@
-**[[Getting Started]]**
+**[Getting Started](Home)**
 * [[Credentials]]
 
 **[[Processors]]**
