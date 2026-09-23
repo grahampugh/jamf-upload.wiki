@@ -2,7 +2,7 @@
 
 ## Description
 
-A processor for AutoPkg that adds or removes pop-up choices from a Jamf Pro Extension Attribute. It modifies XML or JSON files representing Jamf objects and can be used independently or as part of a larger workflow.
+A processor for AutoPkg that adds or removes pop-up choices from a Jamf Pro Extension Attribute. It modifies JSON files representing Jamf objects and can be used independently or as part of a larger workflow.
 
 ## Input variables
 
@@ -11,7 +11,7 @@ A processor for AutoPkg that adds or removes pop-up choices from a Jamf Pro Exte
   - **description**: Full path of the object file to modify.
 - **parsed_object**:
   - **required**: False
-  - **description**: XML or JSON parsed object string to modify. Used if `object_template` is not supplied, e.g., if taking input from `JamfObjectReader`.
+  - **description**: JSON parsed object string to modify. Used if `object_template` is not supplied, e.g., if taking input from `JamfObjectReader`.
 - **choice_operation**:
   - **required**: True
   - **description**: Specify `'add'` to add a choice or `'remove'` to remove a choice.
@@ -24,7 +24,7 @@ A processor for AutoPkg that adds or removes pop-up choices from a Jamf Pro Exte
   - **default**: `True`
 - **output_dir**:
   - **required**: False
-  - **description**: Directory to save the modified XML or JSON file. Defaults to `RECIPE_CACHE_DIR`.
+  - **description**: Directory to save the modified JSON file. Defaults to `RECIPE_CACHE_DIR`.
 - **skip_if:**
   - **required:** False
   - **description:** Skip the process if a supplied predicate is met.

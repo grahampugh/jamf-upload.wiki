@@ -53,8 +53,7 @@ Certain Jamf API object types can be referenced in processors where the `object_
 | Mobile Device | `mobile_device` |
 | Mobile Device App Store or In-House Application | `mobile_device_application` |
 | Mobile Device Configuration Profile | `configuration_profile` |
-| Mobile Device Extension Attribute (Classic API) | `mobile_device_extension_attribute` |
-| Mobile Device Extension Attribute (JPAPI) | `mobile_device_extension_attribute_v1` |
+| Mobile Device Extension Attribute | `mobile_device_extension_attribute` |
 | Mobile Device Group (Smart or Static) | `mobile_device_group` |
 | Mobile Device PreStage Enrollment | `mobile_device_prestage` |
 | Network Segment | `network_segment` |
