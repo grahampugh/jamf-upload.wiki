@@ -39,7 +39,9 @@ EOF
 
 This script failed to import because I had not defined a variable named `%in%`.
 
-To workaround this problem, you can assign a script variable to the ASCII code for the percent sign, like this:
+So long as you know that you don't need to substitute any variables in the script, use `skip_script_key_substitution` set to `true` to avoid any unexpected substitutions. 
+
+If you DO need to substitute some values in the script, but also have genuine percent symbols in it, you can assign a script variable to the ASCII code for the percent sign, like this:
 
 ```
 percent=$'\045'
