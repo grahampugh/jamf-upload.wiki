@@ -1,4 +1,6 @@
-## JamfUploader - an introduction
+# JamfUploader
+
+# Introduction
 
 JamfUploader is the name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) [[Processors]] designed to interact with Jamf Pro. Most (but not all) of these processors are concerned with uploading things to a Jamf Pro Server. The Jamf Pro, Classic, and Platform APIs are supported.
 
@@ -12,6 +14,32 @@ This repo contains the latest version of the `JamfUploader` processors.
 
 Stable versions of the processors are hosted in the [autopkg/grahampugh-recipes](https://github.com/autopkg/grahampugh-recipes) repo, in the [JamfUploaderProcessors](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfUploaderProcessors) folder).
 
+## Using the processors
+
+To use the processors, you need to add the `grahampugh-recipes` repo to your AutoPkg preferences:
+
+    autopkg repo-add grahampugh-recipes
+
+Or, if you want the bleeding-edge development versions, add the Jamf-upload repo:
+
+    autopkg repo-add grahampugh/jamf-upload
+
+Note that if you add both, the first one in the search hierarchy will win. So typically you'll want to ensure that the jamf-upload repo is higher up the list.
+
+In a recipe in `plist` format, you call the processor as follows (in this example we are calling `JamfPackageUploader`):
+
+```xml
+<dict>
+    <key>Processor</key>
+    <string>com.github.grahampugh.jamf-upload.processors/JamfPackageUploader</string>
+</dict>
+```
+
+In a recipe in `yaml` format, this would look like:
+
+```yaml
+Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
+```
 ---
 
 # jamf-upload.sh Script
