@@ -4,6 +4,8 @@ JamfUploader is the name given to a set of [AutoPkg](https://github.com/autopkg/
 
 These may be added to [AutoPkg](https://github.com/autopkg/autopkg) recipes in sequence, to perform simple or complex workflows involving the Jamf Pro API.
 
+> **For an introduction into JamfUploader, watch the 2021 JNUC presentation [Making package uploading and deployment easier with JamfUploader](https://www.youtube.com/watch?v=srz4U9RHliQ)** by Graham Pugh and Anthony Reimer.
+
 Here's a current list of processors and their basic functions:
 
 | Processor | Object type | API type | Action |
