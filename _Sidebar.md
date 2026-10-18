@@ -52,6 +52,8 @@
 
 **[[Tips, Tricks, FAQs]]**
 * [[JamfUploader as an alternative to JSSImporter]]
+* [[Example recipes]]
+* [[Uploading a package only]]
 * [[Example Workflows]]
 * [[JamfRecipeMaker]]
 
