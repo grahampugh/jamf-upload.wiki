@@ -1,5 +1,6 @@
 **[Getting Started](Home)**
 * [[Credentials]]
+* [[Required privileges]]
 * [[JamfUploader as an alternative to JSSImporter]]
 * [[Example recipes]]
 * [[Uploading a package only]]
