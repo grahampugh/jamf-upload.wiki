@@ -25,4 +25,4 @@ If you use the `JamfPolicyDeleter` processor, you will need to add `Delete` perm
 
 If you use the `JamfPolicyLogFlusher` processor, you will need to add `Delete` permissions to Policies and enable `Flush Policy Logs` in the Jamf Pro Server Actions.
 
-If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`
+If you use the `JamfAccountUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`
