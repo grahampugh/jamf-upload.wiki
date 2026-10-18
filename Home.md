@@ -2,7 +2,7 @@
 
 ## Introduction
 
-JamfUploader is the name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) [[Processors]] designed to interact with Jamf Pro. Most (but not all) of these processors are concerned with uploading things to a Jamf Pro Server. The Jamf Pro, Classic, and Platform APIs are supported.
+JamfUploader is the name given to a set of [AutoPkg](https://github.com/autopkg/autopkg) [[Processors]] designed to interact with Jamf Pro. Most (but not all) of these processors are concerned with uploading things to a Jamf Pro Server. The Jamf Pro, Classic, and Platform APIs are supported. For a full list of processors, see the [[Processors]] section.
 
 These may be added to [AutoPkg](https://github.com/autopkg/autopkg) recipes in sequence, to perform simple or complex workflows involving the Jamf Pro API.
 
