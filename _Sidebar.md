@@ -1,5 +1,10 @@
 **[Getting Started](Home)**
 * [[Credentials]]
+* [[JamfUploader as an alternative to JSSImporter]]
+* [[Example recipes]]
+* [[Uploading a package only]]
+* [[Example Workflows]]
+* [[JamfRecipeMaker]]
 
 **[[Processors]]**
 * [[AppStoreInfoProvider]]
@@ -51,10 +56,5 @@
 **[[Templates]]**
 
 **[[Tips, Tricks, FAQs]]**
-* [[JamfUploader as an alternative to JSSImporter]]
-* [[Example recipes]]
-* [[Uploading a package only]]
-* [[Example Workflows]]
-* [[JamfRecipeMaker]]
 
 **[[jamf-upload.sh]]**
