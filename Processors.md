@@ -128,37 +128,6 @@ If you use the `JamfPolicyLogFlusher` processor, you will need to add `Delete` p
 
 If you use the `JamfPrivilegesUploader` processor, it is recommended that you run this manually with a different account to normal AutoPkg runs. To do this, use the following arguments to override the normal credentials: `--key API_USERNAME=someusername --key API_PASSWORD=somepassword`
 
-## Uploading a package only
-
-For people who just want to upload a package, `JamfPackageUploader.py` can be run as a post-processor, e.g.:
-
-    autopkg run FoldingAtHome.pkg --post com.github.grahampugh.jamf-upload.processors/JamfPackageUploader
-
-The processor could also be added to an override, or a new `-pkg-upload.jamf` recipe could be made, with the `.pkg` recipe as its parent. 
-
-> Please do not use the `.jss` suffix for a package-upload-only recipe if you publish it, as that would confuse the recipe with recipes that use JSSImporter. I suggest `-pkg-only.jamf.recipe`.
-
-The package at `pkg_path` will be uploaded to Jamf Pro if a package of the same name is not already on the server. If no `pkg_path` is supplied, `JamfPackageUploader` will check if the file at `pathname` ends with `.pkg` and will use this package. This has the potential, in certain circumstances, to run the `.download` recipe directly:
-
-    autopkg run AdoptOpenJDK11_Signed.download --post com.github.grahampugh.jamf-upload.processors/JamfPackageUploader --key pkg_path="%pathname%"
-
-> Note that you don't have control over the package name if you upload a package directly from a `.download` recipe. You can override the `pkg_name` key in the command line, but there is no way to populate the `version` key into the `pkg_name` key by this method. If no version is provided in a `.download` recipe I recommend that you use or create a `.pkg` recipe to achieve this.
-
-## Example recipes
-
-I have published some example/reference `.jamf` recipes at [grahampugh-recipes:Jamf_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Recipes). To try out these recipes, don't forget to add this repo to your AutoPkg repo-list:
-
-    autopkg repo-add grahampugh-recipes
-
-Then you can try out a recipe, for example the Firefox recipe:
-
-    autopkg make-override Firefox.jamf
-    autopkg run -v Firefox.jamf
-
-I encourage you to try verbose runs (`-vv`) and very verbose runs (`-vvv`) to see the extent of output that is made available for debugging.
-
-Example recipes involving scripts and profiles can also be found at [autopkg/grahampugh-recipes:Jamf_Script_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Script_Recipes) and [grahampugh/recipes-yaml:Jamf_Profile_Recipes](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Profile_Recipes) respectively. The templates are all found in [autopkg/grahampugh-recipes:Jamf_Templates](https://github.com/autopkg/grahampugh-recipes/tree/main/Jamf_Templates).
-
 ## Known issues
 
 - Mounting and/or unmounting may fail if you have the **Jamf Admin** app open and connected to the same FileShare that you have configured. It is therefore safest to close **Jamf Admin** before running AutoPkg recipes that use the `JamfPackageUploader` processor.
