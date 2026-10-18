@@ -1,5 +1,3 @@
-**For an introduction into JamfUploader, watch the 2021 JNUC presentation [Making package uploading and deployment easier with JamfUploader](https://www.youtube.com/watch?v=srz4U9RHliQ)** by Graham Pugh and Anthony Reimer.
-
 ## Using the processors
 
 To use these processors, you need to add the `grahampugh-recipes` repo to your AutoPkg preferences:
