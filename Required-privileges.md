@@ -17,9 +17,7 @@ It is recommended to give the service account or API client only the permissions
   * Patch Policies
   * Patch Software Titles (required by `JamfPatchUploader`) 
 
-If you are using `jcds2_mode` option in conjunction with `JamfPackageUploader`, you need to add `Create` privileges on Jamf Content Distribution Server Files.
-
-If you use the `JamfPackageCleaner` processor, you will need to add `Delete` permissions to Packages.
+If you use either of the `JamfPackageCleaner` or 'JamfUnusedPackageCleaner` processors, you will need to add `Delete` permissions to Packages.
 
 If you use the `JamfPolicyDeleter` processor, you will need to add `Delete` permissions to Policies.
 
