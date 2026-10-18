@@ -66,8 +66,6 @@ This repo contains the latest version of the `JamfUploader` processors.
 
 Stable versions of the processors are hosted in the [autopkg/grahampugh-recipes](https://github.com/autopkg/grahampugh-recipes) repo, in the [JamfUploaderProcessors](https://github.com/autopkg/grahampugh-recipes/tree/main/JamfUploaderProcessors) folder).
 
-For more details, please consult the [JamfUploader AutoPkg Processors wiki page](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors)
-
 ---
 
 # jamf-upload.sh Script
