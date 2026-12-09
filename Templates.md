@@ -298,4 +298,5 @@ JamfUploader processors will look in the following locations for your templates 
 2. The same directory as the recipe
 3. Anywhere in the same repo as the recipe (the repo must be in the `RECIPE_SEARCH_DIRS`).
 4. Anywhere in the parent recipe's repo, if recipe is an override (the repo must be in the `RECIPE_SEARCH_DIRS`).
+5. If the `find_assets_in_parent_repos` key is set to `True`, anywhere in the whole recipe repo hierarchy: the recipe's own repo first, then the repo of each parent recipe in turn (child to grandparent), nearest first (the repos must be in the `RECIPE_SEARCH_DIRS`). This is useful when a child recipe that is not an override lives in a different repo from its parent and needs assets held in the parent's repo.
         

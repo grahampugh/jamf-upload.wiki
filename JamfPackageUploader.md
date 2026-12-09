@@ -145,6 +145,10 @@ Can be run as a post-processor for a pkg recipe or in a child recipe. The parent
   - **required:** False
   - **description:** Maximum number of attempts to upload the account. Must be an integer between 1 and 10.
   - **default:** "5"
+- **find_assets_in_parent_repos:**
+  - **required:** False
+  - **description:** If True, search the whole recipe repo hierarchy (the repos of parent recipes, nearest first) for templates and other assets, in addition to the default search locations. See [Templates](Templates#where-to-store-templates).
+  - **default:** False
 - **dry_run:**
   - **required:** False
   - **description:** If True, perform read-only checks and report what would change without making any writes.

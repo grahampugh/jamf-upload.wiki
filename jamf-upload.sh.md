@@ -67,6 +67,10 @@ Arguments:
                             A Jamf CLI profile to use to obtain a bearer token
     --recipe-dir <RECIPE_DIR>
                             The directory containing the AutoPkg recipes
+    --find-assets-in-parent-repos
+                            Also search the recipe repo hierarchy (parent recipes' repos, nearest first)
+                            for templates and other assets. Only effective when RECIPE_SEARCH_DIRS and
+                            PARENT_RECIPES are available (i.e. when run via AutoPkg).
 
 UPLOAD OPTIONS
 

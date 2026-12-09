@@ -35,6 +35,10 @@ A processor for AutoPkg that adds or removes a scopeable object (target, limitat
 - **output_dir:**  
   - **required:** False  
   - **description:** Directory to save the modified object file. Defaults to `RECIPE_CACHE_DIR`.
+- **find_assets_in_parent_repos:**
+  - **required:** False
+  - **description:** If True, search the whole recipe repo hierarchy (the repos of parent recipes, nearest first) for templates and other assets, in addition to the default search locations. See [Templates](Templates#where-to-store-templates).
+  - **default:** False
 - **skip_if:**
   - **required:** False
   - **description:** Skip the process if a supplied predicate is met.
